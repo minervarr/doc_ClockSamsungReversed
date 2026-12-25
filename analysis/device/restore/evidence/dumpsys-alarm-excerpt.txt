@@ -1,0 +1,48 @@
+== Next alarm ==
+  Next alarm clock information: 
+    user:0 pendingSend:false time:1793996220000 = 2026-11-06 20:17:00.000 = +32m28s569ms
+  
+  50 pending alarms: 
+    ELAPSED #1: Alarm{74e2c79 type 3 origWhen 159543909 whenElapsed 159543909 android}
+      tag=*alarm*:TIME_TICK
+
+== Clock alarm clock entries ==
+      tag=*walarm*:com.samsung.sec.android.clockpackage.alarm.EXPLICIT_ALARM_ALERT
+      type=RTC_WAKEUP origWhen=2026-11-06 20:17:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+32m28s569ms app_standby=-51s343ms device_idle=-- battery_saver=-- gms_manager=--
+      whenElapsed=+32m28s569ms maxWhenElapsed=+32m28s569ms
+      Alarm clock:
+        triggerTime=2026-11-06 20:17:00.000
+        showIntent=PendingIntent{335cd93: PendingIntentRecord{677978e com.sec.android.app.clockpackage startActivity}}
+      operation=PendingIntent{53d81d0: PendingIntentRecord{ae023e0 com.sec.android.app.clockpackage broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #11: Alarm{ff0abbc type 3 origWhen 162006420 whenElapsed 162006420 android}
+      tag=*alarm*:StatsCompanionService.pull
+      type=ELAPSED origWhen=+41m31s79ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+41m31s79ms app_standby=-14m6s267ms device_idle=-- battery_saver=-- gms_manager=--
+      whenElapsed=+41m31s79ms maxWhenElapsed=+41m31s79ms
+      listener=android.app.AlarmManager$ListenerWrapper@8c770ec
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC #12: Alarm{d349745 type 1 origWhen 1793996778018 whenElapsed 162022221 com.samsung.android.game.gos}
+      tag=*alarm*:com.samsung.android.game.gos/.service.MainIntentService
+      type=RTC origWhen=2026-11-06 20:26:18.018 window=+45m0s0ms repeatInterval=3600000 count=0 flags=0x0
+--
+    tag=*walarm*:com.samsung.sec.android.clockpackage.alarm.EXPLICIT_ALARM_ALERT
+    type=RTC_WAKEUP origWhen=2026-11-06 20:17:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+    policyWhenElapsed: requester=+32m28s569ms app_standby=-51s343ms device_idle=-- battery_saver=-- gms_manager=--
+    whenElapsed=+32m28s569ms maxWhenElapsed=+32m28s569ms
+    Alarm clock:
+      triggerTime=2026-11-06 20:17:00.000
+      showIntent=PendingIntent{335cd93: PendingIntentRecord{677978e com.sec.android.app.clockpackage startActivity}}
+    operation=PendingIntent{53d81d0: PendingIntentRecord{ae023e0 com.sec.android.app.clockpackage broadcastIntent}}
+    idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+  
+  Past-due non-wakeup alarms: (none)
+    Number of delayed alarms: 494, total delay time: +1d8h5m26s85ms
+    Max delay time: +1h16m43s218ms, max non-interactive time: +4h43m24s658ms
+  
+  Broadcast ref count: 0
+  PendingIntent send count: 428
+  PendingIntent finish count: 428
+  Listener send count: 1051
+  Listener finish count: 1051

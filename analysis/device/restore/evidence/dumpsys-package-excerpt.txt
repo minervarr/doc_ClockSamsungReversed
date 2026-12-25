@@ -1,0 +1,44 @@
+== Package header ==
+  Package [com.sec.android.app.clockpackage] (7e6e95):
+    appId=10379
+    pkg=Package{80a6899 com.sec.android.app.clockpackage}
+    codePath=/data/app/~~SUE_MIBTCCQne8tmRgvUrA==/com.sec.android.app.clockpackage-aY6VWJblYpTup3FLy3bj3Q==
+    resourcePath=/data/app/~~SUE_MIBTCCQne8tmRgvUrA==/com.sec.android.app.clockpackage-aY6VWJblYpTup3FLy3bj3Q==
+    legacyNativeLibraryDir=/data/app/~~SUE_MIBTCCQne8tmRgvUrA==/com.sec.android.app.clockpackage-aY6VWJblYpTup3FLy3bj3Q==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1256027100 minSdk=36 targetSdk=36
+    minExtensionVersions=[]
+    versionName=12.5.60.27
+    hiddenApiEnforcementPolicy=0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesPackages=[com.google.android.webview, com.spotify.music, com.google.android.apps.youtube.music, com.samsung.android.app.routines, com.nttdocomo.android.dhome, com.sec.android.app.shealth, com.samsung.android.calendar, com.samsung.android.aremoji, com.sec.android.gallery3d, com.samsung.android.app.soundpicker, com.samsung.android.rubin.app, com.samsung.android.bixby.service, com.samsung.android.bixby.agent, com.sec.android.app.samsungapps, com.samsung.android.voc, com.sec.android.daemonapp]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      org.apache.http.legacy
+      androidx.window.extensions
+      androidx.window.sidecar
+      com.android.extensions.appfunctions
+
+== Key permission grants ==
+      android.permission.USE_EXACT_ALARM: granted=true
+      android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED: granted=true
+      android.permission.SCHEDULE_EXACT_ALARM: granted=true
+      android.permission.START_ACTIVITIES_FROM_BACKGROUND: granted=true
+      android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK: granted=true
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+== Signature ==
+      Signing KeySets: 1
+    hiddenApiEnforcementPolicy=0
+    apkSigningVersion=3
+    signatures=PackageSignatures{7a3575e version:3, signatures:[b378e95c], past signatures:[]}

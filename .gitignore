@@ -1,0 +1,9 @@
+# LaTeX output (docs/manual/latexmkrc writes to build/)
+build/
+*.aux
+*.log
+*.pdf
+# The APK files themselves are Samsung's property and are never versioned
+*.apk
+*.aab
+__pycache__/

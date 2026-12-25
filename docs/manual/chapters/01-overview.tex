@@ -1,0 +1,9 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview}\label{ch:overview}
+clockSamsungReversed is a study, not an application. It asks how Samsung's Clock app (package \texttt{com.sec.android.app.clockpackage}) does two things that other clock apps on the same phone cannot: a launcher icon whose hands follow the real time, and an alarm indicator in the status bar. The repository holds the analysis documents, the provenance of the five app releases that were studied, and a small independent Android project (\texttt{reconstruction/}) that re-implements the behavior that could be learned.
+
+\section{Scope}
+The study covers five releases for Android 13 to 17 (SDK 33 to 37, app versions 12.2.15 to 12.6.05): the launcher icon, alarm scheduling, the status-bar alarm indicator, exact-alarm permissions, and the way the timer and stopwatch integrate with the system. It leaves out health tracking, voice-assistant features, and the visual design of widgets.
+
+\section{A Note on Vendor Material}
+The Samsung application packages are the property of their owner. They are listed in the repository by name, version, and hash only, and the repository ignores \texttt{.apk} files so that they are not published. This manual describes findings in prose and does not reproduce vendor code. The reconstruction is written from the described behavior and contains no copied vendor code.

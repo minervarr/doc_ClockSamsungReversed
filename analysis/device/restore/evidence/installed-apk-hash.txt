@@ -1,0 +1,3 @@
+installed path: /data/app/~~SUE_MIBTCCQne8tmRgvUrA==/com.sec.android.app.clockpackage-aY6VWJblYpTup3FLy3bj3Q==/base.apk
+5d27dbe24dd99943dd6fdae2ccc803fe37ae00cfa78a5a93897744e3388b7852  /tmp/opencode/clock-re/installed-original.apk
+5d27dbe24dd99943dd6fdae2ccc803fe37ae00cfa78a5a93897744e3388b7852  /home/nerio/code/minervarr/clockSamsungReversed/originalAPK/com.sec.android.app.clockpackage-1256027100.apk

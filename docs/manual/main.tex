@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{Samsung Clock Reverse-Engineering Study: Manual}
+\author{The clockSamsungReversed Project}
+\affiliation{minervarr}
+\documenttype{Software Manual}
+\submissionnote{Documentation of 2026-12-19}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This manual summarizes a static reverse-engineering study of Samsung's Clock app across five releases for Android 13 to 17, and the independent reconstruction built from its findings. It explains the method (static analysis with labeled observations and inferences, then a device follow-up), the main results about the live launcher icon, the status-bar alarm indicator, and exact-alarm permissions, and how the repository is organized. It contains no vendor code.
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-method}
+\include{chapters/03-findings}
+\include{chapters/04-reconstruction}
+\include{chapters/05-development}
+\include{chapters/06-changelog}
+
+\printreferences
+\end{document}

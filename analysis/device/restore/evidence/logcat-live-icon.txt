@@ -1,0 +1,35 @@
+11-06 19:35:52.396  4071  4071 I LiveIconUtil: getLiveIcon was called in ClockPackage
+11-06 19:35:52.396  4071  4071 I LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage
+11-06 19:35:52.397  4071  4071 I LiveIconUtil: stdIconSize : 180 , targetIconSize : 180
+11-06 19:35:52.422  4071  4071 E AppIconSolution: Couldn't get theme package resources, package is null
+11-06 19:35:52.422  4071  4071 I AppIconSolution: load= live icon for com.sec.android.app.clockpackage, from overlay = false
+11-06 19:36:01.002 31338 31377 I HoneySpace.LiveIconSupplier: time tick - 120, CLOCK, 19:36 - 19:35, view: #dded39a, parent: WorkspaceCellLayout#a571a7f
+11-06 19:36:01.004 31338 31377 I LauncherActivityInfo: Trying to load live icon for com.sec.android.app.clockpackage
+11-06 19:36:01.009 31338 31377 I LiveIconUtil: getLiveIcon was called in ClockPackage
+11-06 19:36:01.010 31338 31377 I LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage
+11-06 19:36:01.017 31338 31377 I LiveIconUtil: stdIconSize : 180 , targetIconSize : 236
+11-06 19:36:01.017 31338 31377 I LiveIconUtil: iconDpi : 720 , mTargetIconDpi : 600
+11-06 19:36:01.092 31338 31377 E AppIconSolution: Couldn't get theme package resources, package is null
+11-06 19:36:01.092 31338 31377 I AppIconSolution: load= live icon for com.sec.android.app.clockpackage, from overlay = false
+11-06 19:36:01.092 31338 31377 I LauncherActivityInfo: packageName: com.sec.android.app.clockpackage, useThemeIcon: false, height: 324, width: 324, density: 640
+11-06 19:36:01.103 31338 31377 I HoneySpace.LiveIconSupplier: updateIcon - 120, CLOCK, true - 19:36, view: #dded39a, parent: WorkspaceCellLayout#a571a7f
+11-06 19:37:00.383 30975 30975 I LiveIconUtil: getLiveIcon was called in ClockPackage
+11-06 19:37:00.383 30975 30975 I LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage
+11-06 19:37:00.384 30975 30975 I LiveIconUtil: stdIconSize : 180 , targetIconSize : 180
+11-06 19:37:00.418 30975 30975 E AppIconSolution: Couldn't get theme package resources, package is null
+11-06 19:37:00.418 30975 30975 I AppIconSolution: load= live icon for com.sec.android.app.clockpackage, from overlay = false
+11-06 19:37:01.001 31338 31377 I HoneySpace.LiveIconSupplier: time tick - 120, CLOCK, 19:37 - 19:36, view: #dded39a, parent: WorkspaceCellLayout#a571a7f
+11-06 19:37:01.003 31338 31377 I LauncherActivityInfo: Trying to load live icon for com.sec.android.app.clockpackage
+11-06 19:37:01.004 31338 31377 I LiveIconUtil: getLiveIcon was called in ClockPackage
+11-06 19:37:01.004 31338 31377 I LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage
+11-06 19:37:01.005 31338 31377 I LiveIconUtil: stdIconSize : 180 , targetIconSize : 236
+11-06 19:37:01.005 31338 31377 I LiveIconUtil: iconDpi : 720 , mTargetIconDpi : 600
+11-06 19:37:01.054 31338 31377 E AppIconSolution: Couldn't get theme package resources, package is null
+11-06 19:37:01.054 31338 31377 I AppIconSolution: load= live icon for com.sec.android.app.clockpackage, from overlay = false
+11-06 19:37:01.054 31338 31377 I LauncherActivityInfo: packageName: com.sec.android.app.clockpackage, useThemeIcon: false, height: 324, width: 324, density: 640
+11-06 19:37:01.062 31338 31377 I HoneySpace.LiveIconSupplier: updateIcon - 120, CLOCK, true - 19:37, view: #dded39a, parent: WorkspaceCellLayout#a571a7f
+11-06 19:39:53.798  4071  4071 I LiveIconUtil: getLiveIcon was called in ClockPackage
+11-06 19:39:53.799  4071  4071 I LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage
+11-06 19:39:53.800  4071  4071 I LiveIconUtil: stdIconSize : 180 , targetIconSize : 180
+11-06 19:39:53.825  4071  4071 E AppIconSolution: Couldn't get theme package resources, package is null
+11-06 19:39:53.825  4071  4071 I AppIconSolution: load= live icon for com.sec.android.app.clockpackage, from overlay = false

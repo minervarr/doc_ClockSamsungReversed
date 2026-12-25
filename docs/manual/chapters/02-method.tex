@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Method}\label{ch:method}
+\section{Static Analysis First}
+The five packages were decoded and decompiled without running them. The tools were a reverse-engineering platform with Android class, method, and reference tracing, Apktool \parencite{apktool} for resources and manifests, and JADX \parencite{jadx} for Java source. Decoded manifests of every release are kept for comparison.
+
+Every statement in the report is labeled. A \emph{static observation} is something visible in the decompiled code or manifest. An \emph{inference} is a conclusion drawn from observations and is marked as such, because static analysis cannot prove the order of events at run time or the behavior of components that are not in the package, such as the launcher or the system user interface. Findings are tied to evidence identifiers from the analysis tool, so each can be re-checked.
+
+\section{Comparing Releases}
+The same questions were asked of the oldest and the newest release (SDK 33 and SDK 37) in depth, and the manifests of all five were compared. The two deeply inspected builds are signed by the same certificate, which supports that they are successive releases of one product.
+
+\section{Device Follow-Up}
+Static results about the launcher and the system user interface were then checked on one phone (Samsung SM-S918B, Android 16, One UI) with read-only inspection through the Android Debug Bridge, including the system's alarm state and the system packages that were pulled and decompiled. This step corrected one early inference (see Chapter~\ref{ch:findings}).
+
+\section{Experiments With the Reconstruction}
+Two experiments were run on the device with the reconstruction: first as an ordinary app under its own name, then installed under the Samsung package name after the original had been removed, and finally the original platform-signed release was restored and its behavior was verified on screen. Screenshots are kept in \texttt{analysis/device/restore/screenshots/}.

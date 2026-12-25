@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{The Reconstruction and the Repository}\label{ch:reconstruction}
+\section{UTC Clock}
+\texttt{reconstruction/} is a Gradle Android project: a digital clock fixed to UTC, an alarm registered through the public alarm-clock call, a home-screen clock widget, a boot receiver, and a small native library in C++ for the UTC formatting and the next-alarm arithmetic. It uses an ordinary activity with an XML layout rather than a native activity, which is meant for graphics surfaces.
+
+Two product flavors exist: \texttt{standard} (application identifier \texttt{com.example.utcclock}, works everywhere, but One UI hides its alarm icon) and \texttt{samsungclock} (the Samsung package name, for a phone from which the original was removed). Building needs the Android SDK; set its path in \texttt{local.properties} (ignored by git) and run the Gradle wrapper with the task \texttt{assembleStandardDebug} or \texttt{assembleSamsungclockDebug}. The project was not built as part of this documentation pass.
+
+\section{Folder Guide}
+\begin{description}
+  \item[\texttt{analysis/REPORT.md}] The main findings, with evidence identifiers.
+  \item[\texttt{analysis/REPRODUCE.md}] Tools, versions, and the commands that reproduce the report.
+  \item[\texttt{analysis/DEVICE\_HANDOFF.md}] State of the phone and open decisions.
+  \item[\texttt{analysis/LIVE\_ICON\_RECONSTRUCTION.md}] Why the live icon cannot be reproduced by a rebuilt app, and the options.
+  \item[\texttt{analysis/manifests/}] Decoded manifests, SDK 33 to 37.
+  \item[\texttt{analysis/decompiled/}, \texttt{analysis/device/}] Working notes and decompiled excerpts used as evidence.
+  \item[\texttt{originalAPK/MANIFEST.md}] Where and when the five packages were obtained, with hashes.
+  \item[\texttt{reconstruction/}] The Android project and its screenshots.
+\end{description}
+
+\section{A Warning for Publishing}
+The folders \texttt{analysis/decompiled/} and \texttt{analysis/device/} contain decompiled excerpts of Samsung code. They are kept as private evidence. They should not be published or redistributed with the repository without the owner's permission.

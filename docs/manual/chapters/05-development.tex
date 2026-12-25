@@ -1,0 +1,8 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Reproducing and Maintaining}\label{ch:development}
+To repeat the study, follow \texttt{analysis/REPRODUCE.md}: check the hashes of the five packages against \texttt{originalAPK/MANIFEST.md}, decode them with Apktool, decompile with JADX, and compare against the report's evidence. No package is executed in this part. The device steps need a phone with USB debugging and are read-only except where the restore notes say otherwise.
+
+There are no automated tests. The analysis is checked by re-deriving the evidence; the reconstruction is checked by installing it on a phone and following the screenshots in \texttt{reconstruction/docs/}.
+
+\section{Packaging}
+This is not a Linux application and has no system package.

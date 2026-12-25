@@ -1,0 +1,24 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Findings}\label{ch:findings}
+\section{The Live Launcher Icon}
+The manifest declares a metadata flag, \texttt{LiveIconSupport}, and the app contains a class with a static method that builds the icon image from the app's own clock-face pictures and rotates the hands according to the current time. Nothing inside the package calls it, and the app has no background service for the icon; an outside component asks for a fresh image. The newer releases rewrote the class in Kotlin and added an extra parameter for themes.
+
+The device follow-up corrected the first inference that any launcher would honor the flag. The launcher on the tested phone only attaches live icons to two hardcoded packages, the Clock and the Calendar of Samsung. In addition, a framework check requires the application to be signed with the platform key. A rebuilt app, even under the same package name, fails that check and keeps a static icon; the original, platform-signed Clock passes it and its icon follows the time every minute.
+
+\section{The Status-Bar Alarm Icon}
+The app registers its alarm with the public Android call that sets an alarm clock together with an intent to show when the indicator is tapped \parencite{setalarmclock}. The system keeps this as the next alarm clock and draws the icon; this is not a private trick. On the tested One UI version, however, the status bar shows the indicator only when the creator of that intent is Samsung's Clock or Google's Clock. An app under any other name has a correctly registered alarm that fires, but no icon. Installed under the Samsung package name, the icon appears.
+
+\section{Alarms Without a Permanent Service}
+At the alarm time the system wakes a receiver declared in the manifest. The receiver starts a foreground service and a full-screen alert screen that exist only while the alarm rings. No always-running service is needed.
+
+\section{Exact Alarms Across Releases}
+The largest difference between the releases is the permission model for exact alarms \parencite{exactalarm}. The SDK 33 release uses the permission that the user can revoke, checks it before scheduling, and sends the user to the system setting when it is denied. From SDK 34 the release also declares the permission that is granted at installation for alarm-clock apps, and the runtime check was removed from the scheduler.
+
+\section{Releases Are Not One Binary}
+The five files are five different releases whose minimum and target SDK are equal. A newer release does not install on an older Android. An older release installs on a newer Android, which then applies the older target's behavior rules, notably the Android 14 exact-alarm rule.
+
+\section{Portable and Not Portable}
+Portable: computing and drawing the icon, scheduling an alarm clock with the public API, a time widget. Not portable on this phone: the live launcher icon of a third-party app (needs the platform signature) and the status-bar indicator of a third-party alarm (needs the allowed package name).
+
+\section{Options Considered for a Replacement}
+The decision notes compare keeping the original app, rooted hooks, a custom launcher or system image, platform signing, and static look-alikes. On the tested phone the original Clock was restored and the reconstruction remains a fallback.
