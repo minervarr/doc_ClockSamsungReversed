@@ -1,13 +1,13 @@
 > **SPLIT LAYOUT (2026-12-25).** This project was split into three sibling repositories:
-> `src-samsung-clock-reversed` (the Gradle/Android reconstruction "UTC Clock"), `doc-samsung-clock-reversed`
-> (this one: study, evidence, manual) and `test-samsung-clock-reversed` (smoke checks and the ctest that
+> `src_SamsungClockReversed` (the Gradle/Android reconstruction "UTC Clock"), `doc_SamsungClockReversed`
+> (this one: study, evidence, manual) and `test_SamsungClockReversed` (smoke checks and the ctest that
 > builds the reconstruction). Old path -> new path:
 >
 > | old (single repo) | new |
 > |---|---|
-> | `analysis/`, `originalAPK/MANIFEST.md`, `docs/manual/`, `README.md` | `doc-samsung-clock-reversed/` (same relative path) |
-> | `reconstruction/README.md`, `reconstruction/docs/` | `doc-samsung-clock-reversed/reconstruction/` (same relative path) |
-> | `reconstruction/` (app, gradle, tools, gradlew) | `src-samsung-clock-reversed/reconstruction/` |
+> | `analysis/`, `originalAPK/MANIFEST.md`, `docs/manual/`, `README.md` | `doc_SamsungClockReversed/` (same relative path) |
+> | `reconstruction/README.md`, `reconstruction/docs/` | `doc_SamsungClockReversed/reconstruction/` (same relative path) |
+> | `reconstruction/` (app, gradle, tools, gradlew) | `src_SamsungClockReversed/reconstruction/` |
 >
 > The rest of this text keeps the old paths (historical). Where it says "its own README" read
 > `reconstruction/README.md` in this repository.
