@@ -1,0 +1,1128 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Samsung Clock --- live icon and alarm/OS integration}\label{samsung-clock--live-icon-and-alarmos-integration}
+
+Static reverse engineering of five \texttt{com.sec.android.app.clockpackage} APKs for
+Android 13 → 17 (SDK 33 → 37).
+
+\begin{itemize}
+\tightlist
+\item
+  Package: \texttt{com.sec.android.app.clockpackage}
+\item
+  Device profile used for download: \texttt{SM-S918B}
+\item
+  Scope: clock/launcher icon, alarm scheduling, status-bar alarm indicator,
+  exact-alarm permissions, and the timer/stopwatch OS integration.
+\item
+  Out of scope: wellbeing/Samsung Health tracking, Bixby content features,
+  widget visual design.
+\item
+  Method: REA (\texttt{decode\_android\_resources}, \texttt{search\_android\_classes},
+  \texttt{inspect\_android\_class}, \texttt{inspect\_android\_method},
+  \texttt{trace\_android\_references}, \texttt{inspect\_apk\_signature}), apktool 3.0.3,
+  JADX 1.5.6. No APK was executed and no device/emulator was used.
+\end{itemize}
+
+All code statements below are \textbf{static observations} unless explicitly marked
+\textbf{inference}. Static decompilation cannot prove runtime ordering or the
+behaviour of Samsung\textquotesingle s launcher/SystemUI, which are not part of these APKs.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{TL;DR}\label{tldr}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{The launcher icon is a live-icon contract, not a background service.}
+  The manifest declares \texttt{LiveIconSupport=true}. One UI Home (and possibly
+  SystemUI/recents) loads the app class
+  \texttt{com.sec.android.app.clockpackage.LiveIconLoader} and calls its static
+  \texttt{getLiveIcon(...)}. That method composes a fresh \texttt{Drawable} from the app\textquotesingle s
+  own clock-face bitmaps and rotates the hour/minute hands using
+  \texttt{Calendar.getInstance()}. There is \textbf{no app-side timer or service} for the
+  icon in the APK.
+\item
+  \textbf{The status-bar alarm icon comes from \texttt{AlarmManager.setAlarmClock()}.}
+  The app passes an \texttt{AlarmClockInfo(triggerTime,\ showIntent)} plus the trigger
+  \texttt{PendingIntent}. Android keeps this as the system\textquotesingle s "next alarm clock";
+  SystemUI renders the alarm icon and uses \texttt{showIntent} when the user taps it.
+  This is a public Android API, not a Samsung-private notification trick.
+\item
+  \textbf{An alarm does not need an always-on service.} The exact alarm wakes the
+  app at the trigger time via a manifest-declared \texttt{BroadcastReceiver}
+  (\texttt{AlarmSecurityReceiver}). That receiver starts \texttt{AlarmService} as a
+  foreground service and the full-screen \texttt{AlarmAlertActivity}. The foreground
+  service exists only during the alarm, not permanently.
+\item
+  \textbf{The biggest alarm difference between builds is the exact-alarm
+  permission.} SDK 33 uses \texttt{SCHEDULE\_EXACT\_ALARM}, checks
+  \texttt{canScheduleExactAlarms()}, and opens
+  \texttt{android.settings.REQUEST\_SCHEDULE\_EXACT\_ALARM} if denied. SDK 34+ adds
+  \texttt{USE\_EXACT\_ALARM} (granted at install) and \textbf{removes the runtime check from
+  the alarm scheduler}.
+\item
+  \textbf{These are five different app releases, not one binary recompiled five
+  times.} Versions go 12.2.15 → 12.6.05; \texttt{minSdk\ ==\ targetSdk\ ==\ 33…37}.
+  A newer APK will not install on an older Android release. An older APK will
+  install on a newer release, but then the newer OS applies the older
+  \texttt{targetSdk} behaviour (notably the Android 14 exact-alarm rule).
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Artifacts}\label{1-artifacts}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+SDK & App version & versionCode & minSdk & targetSdk & APK SHA-256 (prefix) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+33 & 12.2.15.12 & 1221512100 & 33 & 33 & \texttt{adc17dc0042c01cd…} \\
+34 & 12.3.30.38 & 1233038100 & 34 & 34 & \texttt{a6f91705d8354eef…} \\
+35 & 12.4.10.10 & 1241010100 & 35 & 35 & \texttt{e10ac5912d7424f2…} \\
+36 & 12.5.60.27 & 1256027100 & 36 & 36 & \texttt{5d27dbe24dd99943…} \\
+37 & 12.6.05.23 & 1260523100 & 37 & 37 & \texttt{cba916854df8c8ab…} \\
+\end{longtable}
+}
+
+Full hashes and the download provenance are in
+\texttt{originalAPK/MANIFEST.md}.
+
+The two inspected builds (SDK 33 and SDK 37) are signed by the same
+certificate
+(\texttt{SHA-256\ 34df0e7a9f1cf1892e45c056b4973cd81ccf148a4050d11aea4ac5a65f900a42}).
+SDK 33 carries v1+v2 signatures; SDK 37 carries v1+v2+v3. This is consistent
+with successive releases of the same Samsung app, not unrelated builds.
+The app is built as a Samsung system app: it declares signature/privileged
+permissions and calls hidden Samsung framework APIs, which an ordinary
+third-party install will not be granted.
+
+Decoded manifests retained in \texttt{analysis/manifests/sdk33.xml} \ldots{} \texttt{sdk37.xml}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. The time-driven launcher icon ("Live Icon")}\label{2-the-time-driven-launcher-icon-live-icon}
+
+\subsubsection{2.1 The contract}\label{21-the-contract}
+
+\texttt{AndroidManifest.xml} (all five versions) contains:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textless{}}\KeywordTok{meta{-}data} \OtherTok{android:name=}\StringTok{"LiveIconSupport"} \OtherTok{android:value=}\StringTok{"true"}\NormalTok{/\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+The APK exposes exactly one entry point for it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// com.sec.android.app.clockpackage.LiveIconLoader (SDK 33/34)}
+\KeywordTok{public} \KeywordTok{class}\NormalTok{ LiveIconLoader }\OperatorTok{\{}
+    \KeywordTok{public} \DataTypeTok{static}\NormalTok{ Drawable }\FunctionTok{getLiveIcon}\OperatorTok{(}\BuiltInTok{Context}\NormalTok{ context}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{return}\NormalTok{ k}\OperatorTok{.}\FunctionTok{f}\OperatorTok{(}\NormalTok{context}\OperatorTok{);}          \CommentTok{// SDK 34: common.util.o.q(context)}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+SDK 35+ rewrites the same class in Kotlin and adds an overload:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// com.sec.android.app.clockpackage.LiveIconLoader (SDK 35+)}
+\KeywordTok{public} \DataTypeTok{final} \KeywordTok{class}\NormalTok{ LiveIconLoader }\OperatorTok{\{}
+    \KeywordTok{public} \DataTypeTok{static} \DataTypeTok{final}\NormalTok{ Drawable }\FunctionTok{getLiveIcon}\OperatorTok{(}\BuiltInTok{Context}\NormalTok{ context}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ flag}\OperatorTok{,} \BuiltInTok{Resources}\NormalTok{ themeRes}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{return}\NormalTok{ LiveIconUtil}\OperatorTok{.}\FunctionTok{getLiveIcon}\OperatorTok{(}\NormalTok{context}\OperatorTok{,}\NormalTok{ themeRes}\OperatorTok{);}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Key observation: \texttt{trace\_android\_references} on \texttt{LiveIconLoader} returns
+\textbf{zero incoming references inside the APK}. Nothing in the app calls it. The
+only remaining caller is an external system component that knows the contract
+from \texttt{LiveIconSupport} and the class name/signature. That is almost certainly
+One UI Home; the code also queries icon sizes from
+\texttt{com.sec.android.app.launcher}, \texttt{com.sec.android.app.easylauncher},
+\texttt{com.android.systemui}, and \texttt{com.sec.android.emergencylauncher}, which shows the
+same factory is expected to serve several icon surfaces. (Caller identity is an
+\textbf{inference}; the zero internal references and manifest flag are observed.)
+
+\textbf{Correction (device follow-up, §8):} on the tested One UI Home build,
+HoneySpace hardcodes live icons to \texttt{com.sec.android.app.clockpackage} and
+\texttt{com.samsung.android.calendar}. The class is not called for a third-party
+package. The inference above applies to Samsung\textquotesingle s own Clock package (and
+possibly older launchers), not to arbitrary apps.
+
+Evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{inspect\_android\_class} LiveIconLoader: \texttt{ev\_aabe7d54fcbe5b1955cf5d6b275ca6f52959578f7560052606803c9a62edbab2}
+\item
+  \texttt{inspect\_android\_method} \texttt{getLiveIcon}: \texttt{ev\_ba7395e762a40235694242a7f537346c6696b0b223d8bbece7867f241253e71a}
+\item
+  \texttt{trace\_android\_references} (total 0): \texttt{ev\_596980df90780010c74883695aa6095059e25a2792afa9bfcfa925e960dcdc20}
+\item
+  \texttt{inspect\_android\_method} \texttt{common.util.k.f}: \texttt{ev\_bb5c22a330a35dcc73d3e1769c90808931740b56144257b5ff912ff8d4fc1e60}
+\end{itemize}
+
+\subsubsection{2.2 How the Drawable is composed (SDK 33)}\label{22-how-the-drawable-is-composed-sdk-33}
+
+The real implementation is \texttt{com.sec.android.app.clockpackage.common.util.k}
+(renamed \texttt{LiveIconUtil} from SDK 35). The relevant path:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Read \texttt{Settings.System.current\_sec\_appicon\_theme\_package} (Samsung theme
+  package override).
+\item
+  Resolve its own resources with
+  \texttt{PackageManager.getResourcesForApplication("com.sec.android.app.clockpackage")}.
+\item
+  Load separate mipmap layers by resource name:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{clock\_adaptive\_bg\_default} (background)
+  \item
+    \texttt{clock\_adaptive\_dial\_default} (dial/foreground)
+  \item
+    \texttt{clock\_color\_dial\_default} (monochrome layer)
+  \item
+    \texttt{clock\_adaptive\_hour\_default}
+  \item
+    \texttt{clock\_adaptive\_min\_default}
+  \end{itemize}
+\item
+  Read the current local time with
+  \texttt{Calendar.getInstance(Locale.getDefault())}.
+\item
+  Rotate and draw the hands onto the dial:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{Calendar}\NormalTok{ calendar }\OperatorTok{=} \BuiltInTok{Calendar}\OperatorTok{.}\FunctionTok{getInstance}\OperatorTok{(}\BuiltInTok{Locale}\OperatorTok{.}\FunctionTok{getDefault}\OperatorTok{());}
+\DataTypeTok{int}\NormalTok{ hour }\OperatorTok{=}\NormalTok{ calendar}\OperatorTok{.}\FunctionTok{get}\OperatorTok{(}\BuiltInTok{Calendar}\OperatorTok{.}\FunctionTok{HOUR\_OF\_DAY}\OperatorTok{);}   \CommentTok{// 0..23}
+\DataTypeTok{int}\NormalTok{ minute }\OperatorTok{=}\NormalTok{ calendar}\OperatorTok{.}\FunctionTok{get}\OperatorTok{(}\BuiltInTok{Calendar}\OperatorTok{.}\FunctionTok{MINUTE}\OperatorTok{);}      \CommentTok{// 0..59}
+
+\FunctionTok{drawRotated}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ hourHandId}\OperatorTok{,}\NormalTok{   hour }\OperatorTok{*} \FloatTok{30.0f} \OperatorTok{+} \FloatTok{0.5f} \OperatorTok{*}\NormalTok{ minute}\OperatorTok{);}
+\FunctionTok{drawRotated}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ minuteHandId}\OperatorTok{,}\NormalTok{ minute }\OperatorTok{*} \FloatTok{6.0f}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  Return the result as an \texttt{AdaptiveIconDrawable(background,\ foreground,\ monochrome)} when the adaptive path is enabled; otherwise return the
+  composed bitmap.
+\end{enumerate}
+
+The hand angles are the standard clock angles:
+\texttt{hour\ =\ 30°\ ×\ hour\ +\ 0.5°\ ×\ minute}, \texttt{minute\ =\ 6°\ ×\ minute}.
+Only hours and minutes are read, so a per-minute redraw is sufficient.
+
+The code chooses a density bucket based on the largest icon size advertised by
+the launcher/SystemUI and loads the matching mipmap density. If a Samsung theme
+package is active it uses theme resources (\texttt{mipmap/clock\_bg},
+\texttt{clock\_hour\_hand}, \texttt{clock\_minute\_hand}) at 480 dpi; otherwise it uses the
+adaptive layers.
+
+A reconstruction using the SDK 33 xxhdpi layers and the exact angle formula
+(10:10) is in \texttt{analysis/live-icon-1010.png}. It is a reconstruction, not a
+runtime screenshot.
+
+\subsubsection{2.3 Who updates it, and how often}\label{23-who-updates-it-and-how-often}
+
+We found \textbf{no scheduler that targets the icon}: there is no call path from
+\texttt{AlarmManager}, \texttt{Handler}, \texttt{JobScheduler}, \texttt{WorkManager}, or a service to
+\texttt{LiveIconLoader}. The method is a pure factory. (The APK does use
+\texttt{AlarmManager}/\texttt{Handler} elsewhere, for alarms and timers; those paths do not
+touch the icon.) Therefore:
+
+\begin{itemize}
+\tightlist
+\item
+  The redraw trigger belongs to One UI Home/SystemUI, not the Clock app.
+\item
+  Because the calculation only uses hour+minute, the caller must redraw at
+  least once per minute for the icon to look current. The actual caller
+  cadence is not observable in these APKs. (Inference.)
+\end{itemize}
+
+This is why the live icon costs the app nothing in background CPU: the app
+only supplies a synchronous \texttt{Drawable} factory; the launcher owns the "tick".
+
+\subsubsection{2.4 Evolution across versions}\label{24-evolution-across-versions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+& SDK 33 & SDK 34 & SDK 35/36/37 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Entry point & \texttt{LiveIconLoader.getLiveIcon(Context)} & same & \texttt{LiveIconLoader.getLiveIcon(Context,\ int,\ Resources)} \\
+Implementation & obfuscated \texttt{common.util.k.f} & obfuscated \texttt{common.util.o.q} & named \texttt{common.util.LiveIconUtil} (Kotlin) \\
+Resource resolution & app resources & app resources & app resources or caller-supplied \texttt{themeRes} \\
+Samsung theme & \texttt{current\_sec\_appicon\_theme\_package} & same & same + explicit \texttt{themeRes} overload \\
+Monochrome layer & third adaptive layer (\texttt{clock\_color\_dial\_default}) & same & dedicated \texttt{getMonoChromeDrawable()}; rotates only the minute hand \\
+Color-theme app icon & no & no & checks \texttt{StateUtilsBase.isColorThemeEnabled()} / \texttt{isColorThemeAppIconEnabled()} and alpha-blends the hour hand \\
+Imports & Java & Java & Kotlin (\texttt{@Metadata}, \texttt{\$stable}, synthetic \texttt{\$default}) \\
+\end{longtable}
+}
+
+SDK 37\textquotesingle s \texttt{LiveIconUtil.getLiveIcon} also supports a caller-provided
+\texttt{Resources\ themeRes}; if non-null it resolves \texttt{mipmap/clock\_bg},
+\texttt{clock\_hour\_hand}, \texttt{clock\_minute\_hand} from
+\texttt{appIconPackageName} (the Samsung theme package) instead of its own APK. This
+lets the launcher pass a theme resource set directly.
+
+SDK 35+ adds a \texttt{flag} parameter to the loader signature but the
+SDK 36/37 implementation ignores it (\texttt{getLiveIcon(Context,\ Resources)}); the
+synthetic \texttt{\$default} bridge keeps source compatibility for Kotlin callers.
+
+Evidence for SDK 37:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{inspect\_android\_method} \texttt{LiveIconUtil.getLiveIcon}: \texttt{ev\_dc1c551171225ad68eade8dff108192c936d6530341d4eb91c991c8033947d55}
+\item
+  \texttt{inspect\_android\_method} \texttt{LiveIconLoader.getLiveIcon}: \texttt{ev\_da32a5956db98f8b83a44bb9a7069caa1bf3cae69d270b07c8a75a9838619951}
+\end{itemize}
+
+SDK 33/34 and SDK 35+ decompiled copies are retained under
+\texttt{analysis/decompiled/}.
+
+\subsubsection{2.5 What is and is not portable}\label{25-what-is-and-is-not-portable}
+
+The \textbf{drawing math} is ordinary Android code: \texttt{Calendar}, \texttt{Bitmap},
+\texttt{Matrix.setRotate}, \texttt{Drawable}. The \textbf{contract} is Samsung-specific:
+\texttt{LiveIconSupport} + a class named \texttt{LiveIconLoader} with a static
+\texttt{getLiveIcon} is read by Samsung\textquotesingle s launcher, not by AOSP. A normal app cannot
+make a stock Android launcher redraw its icon every minute with this mechanism;
+it needs launcher support (or a widget/ongoing notification instead).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Alarm icon in the status bar, and the OS alarm path}\label{3-alarm-icon-in-the-status-bar-and-the-os-alarm-path}
+
+\subsubsection{3.1 The API that produces the icon}\label{31-the-api-that-produces-the-icon}
+
+The app uses the public \texttt{AlarmManager} "alarm clock" API:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{AlarmManager am }\OperatorTok{=} \OperatorTok{(}\NormalTok{AlarmManager}\OperatorTok{)}\NormalTok{ context}\OperatorTok{.}\FunctionTok{getSystemService}\OperatorTok{(}\StringTok{"alarm"}\OperatorTok{);}
+
+\CommentTok{// Trigger: what the system delivers at alarm time.}
+\NormalTok{PendingIntent trigger }\OperatorTok{=}\NormalTok{ PendingIntent}\OperatorTok{.}\FunctionTok{getBroadcast}\OperatorTok{(}\NormalTok{context}\OperatorTok{,} \DecValTok{0}\OperatorTok{,}\NormalTok{ alarmIntent}\OperatorTok{,}\NormalTok{ flags}\OperatorTok{);}
+
+\CommentTok{// Show: what the system opens if the user taps the alarm indicator.}
+\NormalTok{PendingIntent show }\OperatorTok{=}\NormalTok{ PendingIntent}\OperatorTok{.}\FunctionTok{getActivity}\OperatorTok{(}
+\NormalTok{        context}\OperatorTok{,} \DecValTok{0}\OperatorTok{,}
+        \KeywordTok{new} \FunctionTok{Intent}\OperatorTok{(}\StringTok{"com.samsung.sec.android.clockpackage.alarm.ALARM\_VIEWALARM"}\OperatorTok{)}
+            \OperatorTok{.}\FunctionTok{putExtra}\OperatorTok{(}\StringTok{"alarmId"}\OperatorTok{,}\NormalTok{ alarm}\OperatorTok{.}\FunctionTok{id}\OperatorTok{)}
+            \OperatorTok{.}\FunctionTok{setComponent}\OperatorTok{(}\KeywordTok{new} \FunctionTok{ComponentName}\OperatorTok{(}\NormalTok{context}\OperatorTok{,}\NormalTok{ AlarmHandleActivity}\OperatorTok{.}\FunctionTok{class}\OperatorTok{)),}
+\NormalTok{        flags}\OperatorTok{);}
+
+\NormalTok{am}\OperatorTok{.}\FunctionTok{setAlarmClock}\OperatorTok{(}\KeywordTok{new}\NormalTok{ AlarmManager}\OperatorTok{.}\FunctionTok{AlarmClockInfo}\OperatorTok{(}\NormalTok{alarm}\OperatorTok{.}\FunctionTok{alertTime}\OperatorTok{,}\NormalTok{ show}\OperatorTok{),}\NormalTok{ trigger}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Android\textquotesingle s documented semantics (verified against the \texttt{AlarmManager}
+reference):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{AlarmClockInfo} is "an immutable description of a scheduled alarm clock
+  event".
+\item
+  \texttt{setAlarmClock} schedules an alarm that "represents an alarm clock, which
+  will be used to notify the user when it goes off"; the system "will
+  typically also use the information supplied here to tell the user about this
+  upcoming alarm if appropriate".
+\item
+  \texttt{getNextAlarmClock()} returns the next alarm scheduled by \textbf{any} app using
+  \texttt{setAlarmClock()}.
+\item
+  \texttt{ACTION\_NEXT\_ALARM\_CLOCK\_CHANGED} is sent when that value changes.
+\item
+  These alarms are allowed to trigger in Doze and are allowed to start a
+  foreground service even when the app is in the background.
+\end{itemize}
+
+SystemUI\textquotesingle s alarm indicator is driven by this system state: it listens for the
+next-alarm-clock change, shows the status-bar alarm icon when
+\texttt{getNextAlarmClock()} is non-null, and uses the \texttt{AlarmClockInfo}\textquotesingle s show
+\texttt{PendingIntent} for the tap action. The APK does \textbf{not} post a persistent
+notification to get the icon; the icon is not owned by the app process.
+
+This is the key answer to "why does the alarm icon appear without an always-on
+background app": the \textbf{system} holds the next-alarm state and draws the icon.
+
+\subsubsection{3.2 The app\textquotesingle s scheduler (SDK 33 vs SDK 37)}\label{32-the-apps-scheduler-sdk-33-vs-sdk-37}
+
+SDK 33, obfuscated \texttt{j6.e} (JADX name \texttt{AlarmManagerUtil}), method \texttt{h(Context)}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if} \OperatorTok{(}\NormalTok{com}\OperatorTok{.}\FunctionTok{sec}\OperatorTok{.}\FunctionTok{android}\OperatorTok{.}\FunctionTok{app}\OperatorTok{.}\FunctionTok{clockpackage}\OperatorTok{.}\FunctionTok{common}\OperatorTok{.}\FunctionTok{util}\OperatorTok{.}\FunctionTok{v}\OperatorTok{.}\FunctionTok{m}\OperatorTok{(}\NormalTok{context}\OperatorTok{))} \OperatorTok{\{}   \CommentTok{// canScheduleExactAlarms}
+    \KeywordTok{...}
+\NormalTok{    PendingIntent trigger }\OperatorTok{=}\NormalTok{ PendingIntent}\OperatorTok{.}\FunctionTok{getBroadcast}\OperatorTok{(}\NormalTok{context}\OperatorTok{,} \DecValTok{0}\OperatorTok{,}\NormalTok{ intent}\OperatorTok{,}\NormalTok{ ClockUtilsBase}\OperatorTok{.}\FunctionTok{c}\OperatorTok{());}
+\NormalTok{    PendingIntent show }\OperatorTok{=}\NormalTok{ trigger}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{Feature}\OperatorTok{.}\FunctionTok{W}\OperatorTok{())} \OperatorTok{\{}                                             \CommentTok{// hard{-}coded true}
+\NormalTok{        show }\OperatorTok{=}\NormalTok{ PendingIntent}\OperatorTok{.}\FunctionTok{getActivity}\OperatorTok{(}\NormalTok{context}\OperatorTok{,} \DecValTok{0}\OperatorTok{,}
+                \KeywordTok{new} \FunctionTok{Intent}\OperatorTok{(}\StringTok{"...ALARM\_VIEWALARM"}\OperatorTok{)}
+                    \OperatorTok{.}\FunctionTok{putExtra}\OperatorTok{(}\StringTok{"alarmId"}\OperatorTok{,}\NormalTok{ alarm}\OperatorTok{.}\FunctionTok{id}\OperatorTok{)}
+                    \OperatorTok{.}\FunctionTok{setComponent}\OperatorTok{(}\KeywordTok{new} \FunctionTok{ComponentName}\OperatorTok{(}\NormalTok{context}\OperatorTok{,}\NormalTok{ AlarmHandleActivity}\OperatorTok{.}\FunctionTok{class}\OperatorTok{)),}
+\NormalTok{                ClockUtilsBase}\OperatorTok{.}\FunctionTok{i}\OperatorTok{());}
+    \OperatorTok{\}}
+    \OperatorTok{((}\NormalTok{AlarmManager}\OperatorTok{)}\NormalTok{ context}\OperatorTok{.}\FunctionTok{getSystemService}\OperatorTok{(}\StringTok{"alarm"}\OperatorTok{))}
+        \OperatorTok{.}\FunctionTok{setAlarmClock}\OperatorTok{(}\KeywordTok{new}\NormalTok{ AlarmManager}\OperatorTok{.}\FunctionTok{AlarmClockInfo}\OperatorTok{(}\NormalTok{alarm}\OperatorTok{.}\FunctionTok{alertTime}\OperatorTok{,}\NormalTok{ show}\OperatorTok{),}\NormalTok{ trigger}\OperatorTok{);}
+    \KeywordTok{...}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+SDK 37, named \texttt{com.sec.android.app.clockpackage.alarm.repo.AlarmManagerUtil},
+method \texttt{enableNextAlert(Context)}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if} \OperatorTok{(}\NormalTok{alarm }\OperatorTok{!=} \KeywordTok{null}\OperatorTok{)} \OperatorTok{\{}
+    \KeywordTok{...}
+\NormalTok{    PendingIntent trigger }\OperatorTok{=}\NormalTok{ PendingIntent}\OperatorTok{.}\FunctionTok{getBroadcast}\OperatorTok{(}\KeywordTok{...}\OperatorTok{);}
+\NormalTok{    PendingIntent show }\OperatorTok{=}\NormalTok{ trigger}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{Feature}\OperatorTok{.}\FunctionTok{isQosAndAbove}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{        show }\OperatorTok{=}\NormalTok{ PendingIntent}\OperatorTok{.}\FunctionTok{getActivity}\OperatorTok{(}\NormalTok{context}\OperatorTok{,} \DecValTok{0}\OperatorTok{,}
+                \KeywordTok{new} \FunctionTok{Intent}\OperatorTok{(}\NormalTok{Alarm}\OperatorTok{.}\FunctionTok{ACTION\_ALARM\_VIEWALARM}\OperatorTok{)}
+                    \OperatorTok{.}\FunctionTok{putExtra}\OperatorTok{(}\StringTok{"alarmId"}\OperatorTok{,}\NormalTok{ alarm}\OperatorTok{.}\FunctionTok{id}\OperatorTok{)}
+                    \OperatorTok{.}\FunctionTok{setComponent}\OperatorTok{(}\KeywordTok{new} \FunctionTok{ComponentName}\OperatorTok{(}\NormalTok{context}\OperatorTok{,}\NormalTok{ AlarmHandleActivity}\OperatorTok{.}\FunctionTok{class}\OperatorTok{)),}
+\NormalTok{                flags}\OperatorTok{);}
+    \OperatorTok{\}}
+    \OperatorTok{((}\NormalTok{AlarmManager}\OperatorTok{)}\NormalTok{ systemService}\OperatorTok{)}
+        \OperatorTok{.}\FunctionTok{setAlarmClock}\OperatorTok{(}\KeywordTok{new}\NormalTok{ AlarmManager}\OperatorTok{.}\FunctionTok{AlarmClockInfo}\OperatorTok{(}\NormalTok{alarm}\OperatorTok{.}\FunctionTok{mAlarmAlertTime}\OperatorTok{,}\NormalTok{ show}\OperatorTok{),}\NormalTok{ trigger}\OperatorTok{);}
+    \KeywordTok{...}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The SDK 37 scheduler has \textbf{no \texttt{canScheduleExactAlarms()} guard} around this
+call. The permission check was removed between SDK 33 and SDK 34 (see §3.4).
+
+The app schedules more than one \texttt{AlarmClockInfo}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Purpose & API & Timing \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Next alarm (the one that rings) & \texttt{setAlarmClock} & alarm time \\
+"Upcoming alarm" notification & \texttt{setExactAndAllowWhileIdle} & 5/15/30 min before (preference; default 30); SDK 35+ adds an "off" value \\
+Bixby briefing prep & \texttt{setAlarmClock} & \textasciitilde59 s before (with random jitter) \\
+Pre-dismissed alarm cleanup & \texttt{setAlarmClock} & closest pre-dismissed alert time \\
+Bedtime/wake-up schedule notifications & \texttt{setAlarmClock} + extra \texttt{dontShowAlarmIcon} & computed bedtime/wake time \\
+\end{longtable}
+}
+
+Because \texttt{getNextAlarmClock()} considers every \texttt{setAlarmClock} alarm, the status
+bar icon can reflect the earliest of these; the app adds \texttt{dontShowAlarmIcon} to
+the bedtime/wake-up pending intents, but no code in the APK reads that extra.
+It is presumably consumed by Samsung\textquotesingle s SystemUI/AlarmManager to suppress the
+indicator for those internal reminders. That consumer is \textbf{unknown} from this
+APK.
+
+\subsubsection{3.3 What happens at alarm time}\label{33-what-happens-at-alarm-time}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{AlarmManager} delivers the trigger \texttt{PendingIntent} broadcast to
+  \texttt{com.sec.android.app.clockpackage.alarm.receiver.AlarmSecurityReceiver}.
+  This works even if the app process is not running and the device is idle.
+\item
+  \texttt{AlarmSecurityReceiver.onReceive()} handles
+  \texttt{com.samsung.sec.android.clockpackage.alarm.EXPLICIT\_ALARM\_ALERT} and calls
+  \texttt{AlarmServiceHelper} / \texttt{k6.e.a(...)}.
+\item
+  That helper calls \texttt{context.startForegroundService(new\ Intent(context,\ AlarmService.class))}. \texttt{setAlarmClock} alarms are allowed to start a
+  foreground service from the background.
+\item
+  The alarm service path (\texttt{AlarmService} / its \texttt{alarm.service.a} helper)
+  brings up the alarm UI
+  (\texttt{AlarmAlertActivity}, declared \texttt{directBootAware}, \texttt{showWhenLocked},
+  \texttt{turnScreenOn}) and handles sound/vibration/snooze.
+\item
+  The receiver also reschedules the next alarm and the satellite timers.
+\end{enumerate}
+
+Relevant manifest declarations:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textless{}}\KeywordTok{receiver} \OtherTok{android:name=}\StringTok{"...AlarmReceiver"} \OtherTok{android:directBootAware=}\StringTok{"true"}\NormalTok{\textgreater{}}
+\NormalTok{  \textless{}}\KeywordTok{intent{-}filter}\NormalTok{\textgreater{}}
+\NormalTok{    \textless{}}\KeywordTok{action} \OtherTok{android:name=}\StringTok{"android.app.action.SCHEDULE\_EXACT\_ALARM\_PERMISSION\_STATE\_CHANGED"}\NormalTok{/\textgreater{}}
+\NormalTok{    \textless{}}\KeywordTok{action} \OtherTok{android:name=}\StringTok{"android.intent.action.TIME\_SET"}\NormalTok{/\textgreater{}}
+\NormalTok{    \textless{}}\KeywordTok{action} \OtherTok{android:name=}\StringTok{"android.intent.action.TIMEZONE\_CHANGED"}\NormalTok{/\textgreater{}}
+\NormalTok{    \textless{}}\KeywordTok{action} \OtherTok{android:name=}\StringTok{"android.intent.action.LOCKED\_BOOT\_COMPLETED"}\NormalTok{/\textgreater{}}
+\NormalTok{    \textless{}}\KeywordTok{action} \OtherTok{android:name=}\StringTok{"android.intent.action.BOOT\_COMPLETED"}\NormalTok{/\textgreater{}}
+\NormalTok{    \textless{}}\KeywordTok{action} \OtherTok{android:name=}\StringTok{"android.intent.action.MY\_PACKAGE\_REPLACED"}\NormalTok{/\textgreater{}}
+\NormalTok{    ...}
+\NormalTok{  \textless{}/}\KeywordTok{intent{-}filter}\NormalTok{\textgreater{}}
+\NormalTok{\textless{}/}\KeywordTok{receiver}\NormalTok{\textgreater{}}
+
+\NormalTok{\textless{}}\KeywordTok{activity} \OtherTok{android:name=}\StringTok{"...AlarmAlertActivity"}
+          \OtherTok{android:directBootAware=}\StringTok{"true"}
+          \OtherTok{android:showWhenLocked=}\StringTok{"true"}
+          \OtherTok{android:turnScreenOn=}\StringTok{"true"}\NormalTok{/\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+This is the "no always-on background" part: the app is dormant until the
+system alarm wakes it. The foreground service is a consequence of ringing, not
+a prerequisite for the icon.
+
+Evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{AlarmReceiver.onReceive} (all reschedule actions):
+  \texttt{ev\_9824057082dea2486c1a1b3ccca0d6466de1c1d314b1f9940946757581e7262d}
+\item
+  \texttt{AlarmManagerUtil} SDK 33 \texttt{h()}:
+  \texttt{ev\_0338736b3658665973858eae4867e87bbbffac86bca1a68a613fe63c34f7a286}
+\item
+  \texttt{AlarmManagerUtil} SDK 37 \texttt{enableNextAlert()}:
+  \texttt{ev\_e52b4fc698f087f3cab03c5b6282020a546de3982ed34a2ed9f87eaf980bc3be}
+\item
+  \texttt{AlarmSecurityReceiver} decompiled copy:
+  \texttt{analysis/decompiled/AlarmSecurityReceiver-sdk33.java}
+\end{itemize}
+
+\subsubsection{3.4 Exact-alarm permission: the real SDK 33 → 34 difference}\label{34-exact-alarm-permission-the-real-sdk-33--34-difference}
+
+Android 12+ requires \texttt{SCHEDULE\_EXACT\_ALARM} (or an exemption) for
+\texttt{setExact*}, \texttt{setExactAndAllowWhileIdle}, and \texttt{setAlarmClock}. Android 14
+changed the default: for most newly installed apps targeting 33+, the
+\texttt{SCHEDULE\_EXACT\_ALARM} special access is denied by default. Calendar/alarm
+apps are expected to declare \texttt{USE\_EXACT\_ALARM} instead; it is a normal
+permission granted at install and cannot be revoked.
+
+The APKs match that story exactly:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+& SDK 33 & SDK 34 & SDK 35 & SDK 36 & SDK 37 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{SCHEDULE\_EXACT\_ALARM} & yes & yes & yes & yes & yes \\
+\texttt{USE\_EXACT\_ALARM} & \textbf{no} & \textbf{yes} & yes & yes & yes \\
+Runtime \texttt{canScheduleExactAlarms()} in scheduler & \textbf{yes} & \textbf{no} & no & no & no \\
+\texttt{REQUEST\_SCHEDULE\_EXACT\_ALARM} prompt & \textbf{yes} & \textbf{no} & no & no & no \\
+\texttt{ACTION\_SCHEDULE\_EXACT\_ALARM\_PERMISSION\_STATE\_CHANGED} receiver & yes & yes & yes & yes & yes \\
+\end{longtable}
+}
+
+SDK 33 helper (observed):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{boolean} \FunctionTok{m}\OperatorTok{(}\BuiltInTok{Context}\NormalTok{ context}\OperatorTok{)} \OperatorTok{\{}
+    \DataTypeTok{boolean}\NormalTok{ can }\OperatorTok{=}\NormalTok{ Feature}\OperatorTok{.}\FunctionTok{Z}\OperatorTok{()}
+            \OperatorTok{?} \OperatorTok{((}\NormalTok{AlarmManager}\OperatorTok{)}\NormalTok{ context}\OperatorTok{.}\FunctionTok{getSystemService}\OperatorTok{(}\StringTok{"alarm"}\OperatorTok{)).}\FunctionTok{canScheduleExactAlarms}\OperatorTok{()}
+            \OperatorTok{:} \KeywordTok{true}\OperatorTok{;}
+\NormalTok{    Log}\OperatorTok{.}\FunctionTok{i}\OperatorTok{(}\StringTok{"PermissionUtils"}\OperatorTok{,} \StringTok{"hasPermissionScheduleExactAlarm="} \OperatorTok{+}\NormalTok{ can}\OperatorTok{);}
+    \ControlFlowTok{return}\NormalTok{ can}\OperatorTok{;}
+\OperatorTok{\}}
+
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{boolean} \FunctionTok{x}\OperatorTok{(}\NormalTok{Activity activity}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\FunctionTok{m}\OperatorTok{(}\NormalTok{activity}\OperatorTok{))} \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+\NormalTok{    Intent intent }\OperatorTok{=} \KeywordTok{new} \FunctionTok{Intent}\OperatorTok{(}\StringTok{"android.settings.REQUEST\_SCHEDULE\_EXACT\_ALARM"}\OperatorTok{);}
+\NormalTok{    intent}\OperatorTok{.}\FunctionTok{setData}\OperatorTok{(}\NormalTok{Uri}\OperatorTok{.}\FunctionTok{parse}\OperatorTok{(}\StringTok{"package:"} \OperatorTok{+}\NormalTok{ activity}\OperatorTok{.}\FunctionTok{getApplicationContext}\OperatorTok{().}\FunctionTok{getPackageName}\OperatorTok{()));}
+\NormalTok{    activity}\OperatorTok{.}\FunctionTok{startActivityForResult}\OperatorTok{(}\NormalTok{intent}\OperatorTok{,} \DecValTok{11}\OperatorTok{);}
+    \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+SDK 33 calls \texttt{x()} from the main \texttt{ClockPackage} activity, the alarm-edit
+activity base class (\texttt{alarm.activity.e}), and the alarm-widget list activity. So on Android 14 with the
+SDK 33 build, you get the "Alarms \& reminders" special-access screen; if you
+deny it, \texttt{h()} skips \texttt{setAlarmClock} entirely. With the SDK 34+ build, the app
+does not even check --- \texttt{USE\_EXACT\_ALARM} is install-granted.
+
+Caveat: this is a Samsung-signed/preinstalled app. Privileged/platform-signed
+apps are exempt from the Android 14 exact-alarm restriction. If installed as a
+privileged system app on a Samsung device, the permission difference may be
+invisible in practice. If you sideload the SDK 33 APK as a normal app on
+Android 14, the difference is very visible.
+
+Evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{PermissionUtils.m}:
+  \texttt{ev\_aac197b7d0bca48017e1a81647d2bf1f823a01c1522bb4580a476959cf41f8c5}
+\item
+  \texttt{PermissionUtils.x}:
+  \texttt{ev\_fc77c6a0cbb928c7b2ae6ae468072585b84abc375781c39e69cbef6915a098ea}
+\end{itemize}
+
+\subsubsection{3.5 Other direct OS/Samsung integrations in the alarm path}\label{35-other-direct-ossamsung-integrations-in-the-alarm-path}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Mechanism & What it does & Notes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{AlarmManager.setAlarmClock} & System next-alarm state + status-bar icon + Doze wakeup + FGS start exemption & Public API, reproducible \\
+\texttt{AlarmManager.setExactAndAllowWhileIdle} & Upcoming-alarm notification and timer expiry & Public API, needs exact-alarm access \\
+\texttt{AlarmManager.semSetAutoPowerUp(String)} & Samsung hidden API: ask the device to power on before the alarm & Only on Samsung framework; called together with a broadcast to Settings \\
+\texttt{SemStatusBarManager.disable(int)} & Blocks the status bar while the full-screen alarm activity is showing & Samsung hidden API (\texttt{sem\_statusbar} service); not the alarm icon itself \\
+\texttt{Settings.System.current\_sec\_appicon\_theme\_package} & Samsung theme package for the live icon & Read-only setting \\
+\texttt{ACTION\_BOOT\_COMPLETED}, \texttt{LOCKED\_BOOT\_COMPLETED}, \texttt{TIME\_SET}, \texttt{TIMEZONE\_CHANGED}, \texttt{MY\_PACKAGE\_REPLACED} & Reschedule alarms after reboot/time changes/app update & Standard broadcasts; receiver is \texttt{directBootAware} \\
+\texttt{ACTION\_SCHEDULE\_EXACT\_ALARM\_PERMISSION\_STATE\_CHANGED} & Reschedule when exact-alarm access is granted & Registered in all five builds \\
+\end{longtable}
+}
+
+\texttt{semSetAutoPowerUp} is the most Samsung-specific alarm feature: it lets the
+Clock app ask the Samsung framework/Settings to power the phone on shortly
+before a wake-up alarm. A normal app cannot call this hidden method.
+
+\texttt{dontShowAlarmIcon} is only \textbf{written} as an Intent extra on the
+bedtime/wake-up \texttt{PendingIntent}; no code in the APK reads it. Presumed to be a
+Samsung SystemUI/AlarmManager hint. (Unknown.)
+
+\subsubsection{3.6 What a normal app must do to get the same status-bar icon}\label{36-what-a-normal-app-must-do-to-get-the-same-status-bar-icon}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Declare an exact-alarm permission:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{USE\_EXACT\_ALARM} if the app genuinely is an alarm clock/calendar app and
+    is distributed within Google Play\textquotesingle s policy; or
+  \item
+    \texttt{SCHEDULE\_EXACT\_ALARM} + \texttt{canScheduleExactAlarms()} +
+    \texttt{ACTION\_REQUEST\_SCHEDULE\_EXACT\_ALARM} otherwise.
+  \end{itemize}
+\item
+  Build an \texttt{AlarmClockInfo(triggerAtMillis,\ showIntent)} where \texttt{showIntent} is
+  the activity the user should see when tapping the status-bar icon.
+\item
+  Call \texttt{AlarmManager.setAlarmClock(info,\ triggerPendingIntent)}.
+\item
+  Use a manifest \texttt{BroadcastReceiver} for the trigger; at fire time start the
+  alarm UI (and, if needed, a foreground service).
+\item
+  Reschedule on \texttt{BOOT\_COMPLETED}, \texttt{TIME\_SET}, \texttt{TIMEZONE\_CHANGED}, app update,
+  and exact-alarm permission changes.
+\item
+  Do \textbf{not} keep a permanent foreground service or notification just to show
+  the alarm icon. The system owns the icon.
+\end{enumerate}
+
+The parts you cannot copy from Samsung Clock without platform support:
+
+\begin{itemize}
+\tightlist
+\item
+  the One UI live launcher icon contract (\texttt{LiveIconSupport});
+\item
+  \texttt{semSetAutoPowerUp};
+\item
+  \texttt{SemStatusBarManager.disable};
+\item
+  privileged/signature permissions and preinstalled status.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Timer and stopwatch (brief, for contrast)}\label{4-timer-and-stopwatch-brief-for-contrast}
+
+These are the features that \emph{do} use ongoing foreground services:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Timer}: \texttt{TimerManager} schedules the expiry with
+  \texttt{AlarmManager.setExactAndAllowWhileIdle(...)} and uses
+  \texttt{TimerService}/\texttt{TimerNotificationService} with \texttt{startForeground(...)} while
+  the timer is active. The notification is the user-visible countdown.
+\item
+  \textbf{Stopwatch}: \texttt{StopwatchNotificationService} runs as a foreground service
+  while the stopwatch is running. SDK 36/37 call the typed
+  \texttt{startForeground(id,\ notification,\ 0x400)} where \texttt{0x400} is
+  \texttt{FOREGROUND\_SERVICE\_TYPE\_SYSTEM\_EXEMPTED} (1024), matching the new
+  \texttt{FOREGROUND\_SERVICE\_SYSTEM\_EXEMPTED} permission. The SDK 33 build uses the
+  untyped two-argument \texttt{startForeground}; other services in later builds use a
+  typed helper.
+\item
+  \textbf{Alarm}: no permanent service; exact alarm → receiver → short-lived
+  \texttt{AlarmService}/activity at trigger time.
+\end{itemize}
+
+That contrast is the practical reason the alarm feels "lighter" than a
+third-party alarm app that keeps a service alive: Samsung Clock uses the
+system alarm queue for alarms and only uses foreground services for
+timer/stopwatch state.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Cross-version differences}\label{5-cross-version-differences}
+
+\subsubsection{5.1 Permissions that changed (alarm/background relevant)}\label{51-permissions-that-changed-alarmbackground-relevant}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+Permission/change & 33 & 34 & 35 & 36 & 37 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{USE\_EXACT\_ALARM} & --- & + & + & + & + \\
+\texttt{FOREGROUND\_SERVICE\_MEDIA\_PLAYBACK} & --- & + & + & + & + \\
+\texttt{FOREGROUND\_SERVICE\_SYSTEM\_EXEMPTED} & --- & --- & --- & + & + \\
+\texttt{DYNAMIC\_RECEIVER\_NOT\_EXPORTED\_PERMISSION} & --- & + & + & + & + \\
+\texttt{POST\_NOTIFICATIONS} & + & + & + & + & + \\
+\texttt{READ\_MEDIA\_AUDIO} & + & + & + & + & + \\
+\texttt{READ\_MEDIA\_IMAGES}/\texttt{VIDEO}/\texttt{VISUAL\_USER\_SELECTED} & --- & + & + & + & + \\
+\texttt{WRITE\_EXTERNAL\_STORAGE}/\texttt{READ\_EXTERNAL\_STORAGE} & + & + & + & --- & --- \\
+\texttt{QUERY\_ALL\_PACKAGES} & + & --- & --- & --- & --- \\
+\texttt{READ\_PHONE\_STATE} & + & --- & --- & --- & --- \\
+\texttt{CONTROL\_KEYGUARD} & --- & + & + & + & + \\
+\texttt{DEVICE\_POWER} & --- & --- & + & + & + \\
+\texttt{SUBSTITUTE\_NOTIFICATION\_APP\_NAME} & --- & --- & + & + & + \\
+\texttt{ACCESS\_SYSTEM\_KEY\_DISPATCHING} & --- & --- & --- & --- & + \\
+\end{longtable}
+}
+
+Full permission lists are in the decoded manifests. The exact numbers:
+77 permissions in SDK 33, 83 in 34, 84 in 35, 94 in 36, 95 in 37.
+
+\subsubsection{5.2 Behaviour/code differences}\label{52-behaviourcode-differences}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Area & SDK 33 & SDK 34 & SDK 35/36/37 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Alarm scheduler & obfuscated Java (\texttt{j6.e}) & obfuscated Java (\texttt{q9.c}) & named Kotlin \texttt{alarm.repo.AlarmManagerUtil} \\
+Exact-alarm gate & \texttt{canScheduleExactAlarms()} + settings prompt & removed & removed \\
+Exact-alarm declaration & \texttt{SCHEDULE\_EXACT\_ALARM} & \texttt{SCHEDULE\_EXACT\_ALARM} + \texttt{USE\_EXACT\_ALARM} & same as 34 \\
+Upcoming-alarm notification & preference 5/15/30 min (default 30) & preference 5/15/30 min (default 30) & preference 5/15/30/off \\
+Spotify countdown alert & no & yes & yes \\
+Glance/widget stack & old widgets & added Glance/WorkManager/widget receivers & more widget variants, \texttt{androidx.glance} trampolines \\
+UI stack & Java/legacy & mixed & Kotlin/Compose-style refactors \\
+Class names & heavily obfuscated & heavily obfuscated & many alarm classes deobfuscated \\
+\end{longtable}
+}
+
+\subsubsection{\texorpdfstring{5.3 What did \emph{not} change}{5.3 What did not change}}\label{53-what-did-not-change}
+
+\begin{itemize}
+\tightlist
+\item
+  The live-icon contract and the drawing math.
+\item
+  The use of \texttt{setAlarmClock} for the next alarm and the status-bar indicator.
+\item
+  The trigger \texttt{PendingIntent} → \texttt{AlarmSecurityReceiver} → \texttt{AlarmService} →
+  \texttt{AlarmAlertActivity} path.
+\item
+  \texttt{directBootAware} alarm components, \texttt{showWhenLocked}/\texttt{turnScreenOn} alert
+  activity, boot/time-change rescheduling.
+\item
+  \texttt{semSetAutoPowerUp} and the other Samsung hidden APIs.
+\end{itemize}
+
+This is why the UI looks almost identical: the user-facing feature is stable;
+the per-OS changes are mostly permissions, background-execution rules, and
+new widget/theming APIs.
+
+\subsubsection{5.4 "Not retrocompatible" in practice}\label{54-not-retrocompatible-in-practice}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{minSdk\ ==\ targetSdk} for each build. The SDK 34 APK cannot be installed on
+  Android 13; the SDK 37 APK needs Android 17 (SDK 37).
+\item
+  The older APK can be installed on a newer OS, but the newer OS applies the
+  older \texttt{targetSdk} behaviour. The concrete example is the SDK 33 APK on
+  Android 14: \texttt{SCHEDULE\_EXACT\_ALARM} is no longer pre-granted to most newly
+  installed apps targeting 33+, so the app\textquotesingle s \texttt{canScheduleExactAlarms()} check
+  can fail and it will send you to the special-access screen.
+\item
+  The SDK 34+ APK declares \texttt{USE\_EXACT\_ALARM}, so it is install-granted and the
+  app no longer asks. This is the main user-visible alarm difference between
+  the builds, even though the alarm code is otherwise the same.
+\item
+  If the APK is installed as a privileged Samsung system app, the platform
+  exemption can mask the permission difference; sideloading does not get that
+  exemption.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Practical conclusions}\label{6-practical-conclusions}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{To reproduce the status-bar alarm indicator}: use
+  \texttt{AlarmManager.setAlarmClock()} with a valid \texttt{showIntent}; declare an
+  exact-alarm permission; schedule a manifest receiver; handle
+  boot/time-change rescheduling. You do not need a permanent service or a
+  permanent notification.
+\item
+  \textbf{To reproduce the live clock icon}: you need launcher cooperation. The
+  Samsung mechanism is a manifest flag plus an externally-loaded
+  \texttt{LiveIconLoader.getLiveIcon()} factory; stock Android has no equivalent
+  public contract. A widget or a dynamically updated shortcut is the portable
+  alternative.
+\item
+  \textbf{To port Samsung Clock between Android versions}: use the build whose
+  \texttt{minSdk} matches the target device. If you must run an older build on a
+  newer OS, expect the newer OS\textquotesingle s targetSdk-based permission rules (especially
+  exact alarms) to apply.
+\item
+  \textbf{What is genuinely better than a generic alarm app}: the system-owned
+  alarm clock state (icon, Doze wakeup, FGS start exemption) and the
+  preinstalled/privileged Samsung integrations. The core \texttt{setAlarmClock} part
+  is available to any app; the live icon and \texttt{semSetAutoPowerUp} are not.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Evidence and reproduction}\label{7-evidence-and-reproduction}
+
+\subsubsection{7.1 Evidence IDs}\label{71-evidence-ids}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Subject & Evidence ID \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Manifest/resources SDK 33 & \texttt{ev\_9b5fb0672d0563af86108f8b40f75ee1e319f5df0dc8b0e780e59c54a92b3348} \\
+Manifest/resources SDK 34 & \texttt{ev\_dd8fcaa5d6dfa41a6bbfe38347c3352b39091e135f6ef734aaa0d509ff993c1f} \\
+Manifest/resources SDK 35 & \texttt{ev\_dcdf23e5505328bea1a6159c5887b9c77a3e52b7d6b3373a30551a983071112f} \\
+Manifest/resources SDK 36 & \texttt{ev\_12fa585149865c2bbdc4ccd4ac45b2cc4349b16119f263c215fa4927b91babb9} \\
+Manifest/resources SDK 37 & \texttt{ev\_9ce266a52fa9b75fa43b40d790ef5f869fffd348a106088df2143ce316ea86c1} \\
+\texttt{LiveIconLoader} class (33) & \texttt{ev\_aabe7d54fcbe5b1955cf5d6b275ca6f52959578f7560052606803c9a62edbab2} \\
+\texttt{LiveIconLoader.getLiveIcon} (33) & \texttt{ev\_ba7395e762a40235694242a7f537346c6696b0b223d8bbece7867f241253e71a} \\
+\texttt{common.util.k.f} (33) & \texttt{ev\_bb5c22a330a35dcc73d3e1769c90808931740b56144257b5ff912ff8d4fc1e60} \\
+\texttt{LiveIconLoader} incoming refs (33) & \texttt{ev\_596980df90780010c74883695aa6095059e25a2792afa9bfcfa925e960dcdc20} \\
+\texttt{LiveIconUtil.getLiveIcon} (37) & \texttt{ev\_dc1c551171225ad68eade8dff108192c936d6530341d4eb91c991c8033947d55} \\
+\texttt{LiveIconLoader.getLiveIcon} (37) & \texttt{ev\_da32a5956db98f8b83a44bb9a7069caa1bf3cae69d270b07c8a75a9838619951} \\
+\texttt{AlarmManagerUtil.h} (33) & \texttt{ev\_0338736b3658665973858eae4867e87bbbffac86bca1a68a613fe63c34f7a286} \\
+\texttt{PermissionUtils.m} (33) & \texttt{ev\_aac197b7d0bca48017e1a81647d2bf1f823a01c1522bb4580a476959cf41f8c5} \\
+\texttt{PermissionUtils.x} (33) & \texttt{ev\_fc77c6a0cbb928c7b2ae6ae468072585b84abc375781c39e69cbef6915a098ea} \\
+\texttt{AlarmManagerUtil.enableNextAlert} (37) & \texttt{ev\_e52b4fc698f087f3cab03c5b6282020a546de3982ed34a2ed9f87eaf980bc3be} \\
+\texttt{AlarmReceiver.onReceive} (33) & \texttt{ev\_9824057082dea2486c1a1b3ccca0d6466de1c1d314b1f9940946757581e7262d} \\
+APK signature summary (33) & \texttt{ev\_4d0e9ef340d8dfb196baa968aa2e5c41f806ab932bf8caaaeb7276073ec0fa52} \\
+APK signature summary (37) & \texttt{ev\_80d0fec156577c150b047cb6d7542e144486fcc5c9521999924849aecd233bc3} \\
+\end{longtable}
+}
+
+\subsubsection{7.2 Retained artifacts}\label{72-retained-artifacts}
+
+\begin{verbatim}
+analysis/
+├── REPORT.md
+├── REPRODUCE.md
+├── live-icon-1010.png
+├── manifests/
+│   ├── sdk33.xml … sdk37.xml
+└── decompiled/
+    ├── LiveIconLoader-sdk33.java
+    ├── LiveIconUtil-sdk33.java
+    ├── LiveIconLoader-sdk37.java
+    ├── LiveIconUtil-sdk37.java
+    ├── AlarmManagerUtil-sdk33.java
+    ├── AlarmManagerUtil-sdk37.java
+    ├── PermissionUtils-sdk33.java
+    ├── AlarmReceiver-sdk33.java
+    └── AlarmSecurityReceiver-sdk33.java
+\end{verbatim}
+
+The decompiled copies are JADX output, not original source, and class/method
+names may be aliases. The manifests are apktool-decoded XML.
+
+\subsubsection{7.3 Limitations / unknowns}\label{73-limitations--unknowns}
+
+\begin{itemize}
+\tightlist
+\item
+  The original APKs were not executed. The reconstruction was tested on an
+  AOSP API 37 emulator, and the user\textquotesingle s \texttt{SM-S918B} was inspected read-only with
+  ADB (\texttt{dumpsys}, SystemUI/Home APK decompilation).
+\item
+  The live-icon caller is inferred from the manifest flag, the public static
+  \texttt{LiveIconLoader}, and zero internal references. The exact One UI Home code
+  path was later found to be package-gated; see §8.
+\item
+  \texttt{dontShowAlarmIcon} is written but its consumer is not in the APK; the
+  One UI SystemUI consumer was found in §8.
+\item
+  The Samsung certificate was fingerprint-matched across builds but not
+  verified as the platform key; no signature authenticity claim is made.
+\item
+  Only the Samsung builds for one device profile (\texttt{SM-S918B}) were analyzed.
+\item
+  Manifest permission counts are from apktool decoding; runtime-granted and
+  privileged permissions may differ by device configuration.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Device follow-up (SM-S918B, Android 16 / One UI)}\label{8-device-follow-up-sm-s918b-android-16--one-ui}
+
+Read-only ADB inspection and decompilation of the device\textquotesingle s system APKs
+(\texttt{/system\_ext/priv-app/SystemUI/SystemUI.apk},
+\texttt{/system/priv-app/TouchWizHome\_2017/TouchWizHome\_2017.apk}):
+
+\subsubsection{8.1 Status-bar alarm icon}\label{81-status-bar-alarm-icon}
+
+\texttt{dumpsys\ alarm} showed the app\textquotesingle s alarm correctly registered as the next alarm
+clock, with \texttt{showIntent=...\ com.example.utcclock\ startActivity}. SystemUI
+nevertheless held \texttt{alarm\_clock\ ...\ visible=false}.
+
+\texttt{PhoneStatusBarPolicyExt\$updateAlarmIconRunnable\$1} filters the next alarm
+clocks by \texttt{showIntent.getCreatorPackage()}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if} \OperatorTok{(}\StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{.}\FunctionTok{equals}\OperatorTok{(}\NormalTok{creatorPackage}\OperatorTok{))} \OperatorTok{\{}
+\NormalTok{    Intent i }\OperatorTok{=}\NormalTok{ showIntent}\OperatorTok{.}\FunctionTok{getIntent}\OperatorTok{();}
+    \ControlFlowTok{return}\NormalTok{ i }\OperatorTok{==} \KeywordTok{null} \OperatorTok{||} \OperatorTok{!}\NormalTok{i}\OperatorTok{.}\FunctionTok{getBooleanExtra}\OperatorTok{(}\StringTok{"dontShowAlarmIcon"}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+\OperatorTok{\}}
+\ControlFlowTok{return} \StringTok{"com.google.android.deskclock"}\OperatorTok{.}\FunctionTok{equals}\OperatorTok{(}\NormalTok{creatorPackage}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Only Samsung Clock and Google Clock are allowed to show the icon. A
+third-party package cannot change this. On AOSP, the same \texttt{setAlarmClock()}
+call shows the icon. The alarm still fires; only the indicator is hidden.
+
+\subsubsection{8.2 Live launcher icon}\label{82-live-launcher-icon}
+
+One UI Home is HoneySpace. Its \texttt{LiveIconManager.Type} contains:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{PACKAGE\_CLOCK }\OperatorTok{=} \StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{;}
+\NormalTok{PACKAGE\_CALENDAR }\OperatorTok{=} \StringTok{"com.samsung.android.calendar"}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{LiveIconSupplier.isAttachable()} returns true only for those two packages.
+For those packages the launcher obtains the icon through
+\texttt{LauncherApps.resolveActivity(...).semGetBadgedIconForIconTray(...)}; it does
+not call an arbitrary app\textquotesingle s \texttt{LiveIconLoader}. The \texttt{LiveIconSupport} flag and
+the \texttt{LiveIconLoader} class are therefore ignored for a third-party package,
+and the launcher keeps the static mipmap.
+
+Full evidence and decompiled snippets:
+\texttt{analysis/device/DEVICE\_DEBUG.md}; retained decompiled source in
+\texttt{analysis/device/}.
+
+\subsubsection{8.3 Same-package experiment}\label{83-same-package-experiment}
+
+The original Samsung Clock package was removed from the test device. A debug
+build with \texttt{applicationId\ com.sec.android.app.clockpackage} was installed as a
+normal app.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alarm icon:} works. The \texttt{showIntent} creator package becomes
+  \texttt{com.sec.android.app.clockpackage}, SystemUI\textquotesingle s allowlist passes, and
+  \texttt{alarm\_clock} becomes visible.
+\item
+  \textbf{Live icon:} still static. One UI Home recognizes the package as \texttt{CLOCK}
+  and updates it every minute, but the framework gate is stricter than the
+  launcher\textquotesingle s package check:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// android.content.om.appicon.LiveIconUtils}
+\KeywordTok{private} \DataTypeTok{static} \DataTypeTok{final} \BuiltInTok{List}\OperatorTok{\textless{}}\BuiltInTok{String}\OperatorTok{\textgreater{}}\NormalTok{ sLiveIconAllowed }\OperatorTok{=} \BuiltInTok{Arrays}\OperatorTok{.}\FunctionTok{asList}\OperatorTok{(}
+    \StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{,}
+    \StringTok{"com.samsung.android.calendar"}\OperatorTok{,}
+    \StringTok{"com.samsung.android.smartsuggestions...SuggestionUiActivity"}\OperatorTok{,}
+    \StringTok{"com.sec.android.daemonapp"}\OperatorTok{);}
+
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{boolean} \FunctionTok{supportLiveIcon}\OperatorTok{(}\NormalTok{ApplicationInfo ai}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ ai }\OperatorTok{!=} \KeywordTok{null}
+        \OperatorTok{\&\&}\NormalTok{ sLiveIconAllowed}\OperatorTok{.}\FunctionTok{contains}\OperatorTok{(}\NormalTok{ai}\OperatorTok{.}\FunctionTok{packageName}\OperatorTok{)}
+        \OperatorTok{\&\&}\NormalTok{ ai}\OperatorTok{.}\FunctionTok{isSignedWithPlatformKey}\OperatorTok{();}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The debug signature fails \texttt{isSignedWithPlatformKey()}, so
+\texttt{LauncherActivityInfo.semGetBadgedIconForIconTray()} never calls the app\textquotesingle s
+\texttt{LiveIconLoader}. A third-party-signed APK cannot reproduce the live icon on
+One UI even with the Samsung package name. The retained decompilation is
+\texttt{analysis/device/LiveIconUtils.java}.
+
+\textbf{Restore update (2026-11-06):} Installing the \emph{original} platform-signed
+Samsung Clock APK (not a rebuild) does pass this gate. The live launcher icon,
+status-bar alarm icon, and alarm ringing were verified on the device. The APK
+signer certificate is byte-identical to the device\textquotesingle s
+\texttt{/system/framework/framework-res.apk} certificate. See
+\texttt{analysis/device/restore/README.md}.
+
+Current device state and open decisions:
+\texttt{analysis/DEVICE\_HANDOFF.md}.
+
+\end{document}

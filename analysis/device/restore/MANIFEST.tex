@@ -1,0 +1,222 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Restore evidence manifest}\label{restore-evidence-manifest}
+
+Provenance for the screenshots and dumps in this directory.
+
+\begin{itemize}
+\tightlist
+\item
+  Device: Samsung \texttt{SM-S918B}, Android 16 (SDK 36), One UI, time zone \texttt{Etc/GMT+0}
+\item
+  ADB target: \texttt{192.168.101.7:36595}
+\item
+  Capture window: 2026-11-06 19:31--19:48 UTC
+\item
+  \texttt{adb}: Android Debug Bridge 1.0.41, platform-tools 37.0.1
+\item
+  \texttt{Pillow}: 13.0.0 (for the icon crop)
+\item
+  \texttt{apksigner}: Android SDK build-tools 36.0.0
+\end{itemize}
+
+\subsection{Screenshots}\label{screenshots}
+
+All screenshots were captured with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{adb} \AttributeTok{{-}s}\NormalTok{ 192.168.101.7:36595 exec{-}out screencap }\AttributeTok{{-}p} \OperatorTok{\textgreater{}} \OperatorTok{\textless{}}\NormalTok{file}\OperatorTok{\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+File & Captured (UTC) & Content & SHA-256 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{screenshots/01-first-launch.png} & 19:31 & First launch of the original app, volume dialog & \texttt{1db943e967b26b5274b25096e1a6d8b89f8da158c6119b9b3b6e5fab2e0640da} \\
+\texttt{screenshots/02-alarm-2017-set.png} & 19:39 & Alarm tab: 06:00 off, 20:17 on & \texttt{1ba0ad2075fa06bf90c500cd20347b4760379cbee4664ea588b41836f296f569} \\
+\texttt{screenshots/03-home-live-icon.png} & 19:35 & Home screen, live Clock icon visible & \texttt{37de4f47e97e56f369f79e3705361bfcacd480073f8fdb28cbf9ab8ebca20223} \\
+\texttt{screenshots/04-live-icon-zoom.png} & 19:35 & Crop of 03; hour \textasciitilde7:35, minute \textasciitilde35 & \texttt{25ebe5c5304678b386a234056d429fa80b2433a056a6c808b38f7c2f7de1e290} \\
+\texttt{screenshots/05-final-alarm-list.png} & 19:44 & Final state: only 06:00 off and 20:17 on & \texttt{8c0bf75e230ec8a1127ae365d63da9db48afbfdfbc69b46c2330a49f6c884c71} \\
+\texttt{screenshots/06-world-clock.png} & 19:39 & World clock tab & \texttt{df26e040a0829cd2babe8b3c9ba5fce2064419261b6fe69d8dca8febc89d63ec} \\
+\texttt{screenshots/07-stopwatch.png} & 19:39 & Stopwatch tab, idle & \texttt{d8fbcbb3c1316aa7cc814002354efc79e2e3c20b3c1c7a0ceed50c36f4871bb3} \\
+\texttt{screenshots/08-stopwatch-running.png} & 19:55 & Stopwatch running at 00:03.15 & \texttt{59f24d00b3ee6d0d1f1b927adac519d88d71a455cdbf81984fd0143b11459619} \\
+\end{longtable}
+}
+
+\texttt{04-live-icon-zoom.png} was produced from \texttt{03-home-live-icon.png} with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ PIL }\ImportTok{import}\NormalTok{ Image}
+\NormalTok{im }\OperatorTok{=}\NormalTok{ Image.}\BuiltInTok{open}\NormalTok{(}\StringTok{"03{-}home{-}live{-}icon.png"}\NormalTok{)}
+\CommentTok{\# bright{-}icon bbox (135,2080){-}(306,2358), padded by 20 px}
+\NormalTok{im.crop((}\DecValTok{115}\NormalTok{, }\DecValTok{2060}\NormalTok{, }\DecValTok{326}\NormalTok{, }\DecValTok{2378}\NormalTok{)).resize((}\DecValTok{640}\NormalTok{, }\DecValTok{640}\NormalTok{), Image.LANCZOS).save(}\StringTok{"04{-}live{-}icon{-}zoom.png"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The crop bounds were located by scanning for the bright icon region; no other
+editing was applied.
+
+\subsection{Evidence files}\label{evidence-files}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+File & Source command & SHA-256 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{evidence/apk-hashes.txt} & \texttt{sha256sum\ originalAPK/com.sec.android.app.clockpackage-*.apk} & \texttt{79ab253a535fc06d5be7174c4465d4865a570a7c53729e62804dadeb789ebd08} \\
+\texttt{evidence/installed-apk-hash.txt} & \texttt{adb\ pull} of the installed \texttt{base.apk} followed by \texttt{sha256sum} on it and the original APK & \texttt{ec9e207e985ece041907f6d986a34ef91a2ecfda3b32fec25dca22f1b9948353} \\
+\texttt{evidence/signature-certificates.txt} & \texttt{apksigner\ verify\ -\/-print-certs} on the SDK 36 APK and on a pulled \texttt{/system/framework/framework-res.apk} & \texttt{f8f8fa322d2273248a41b248efa02373834a9b2a5bce512400cc4bf41a05f2e6} \\
+\texttt{evidence/dumpsys-package-excerpt.txt} & package header, permission grants, signing facts from \texttt{adb\ shell\ dumpsys\ package\ com.sec.android.app.clockpackage} & \texttt{29ce3153b188a5e71014394f6d509d7bea9262f1f269f9bdd2f7bccbcb1b780b} \\
+\texttt{evidence/dumpsys-alarm-excerpt.txt} & next alarm and Samsung Clock \texttt{AlarmClockInfo} from \texttt{adb\ shell\ dumpsys\ alarm} & \texttt{3ad284176999eb85aa85e76f9d424435c2c85dfed038571e681eb719e61b37b2} \\
+\texttt{evidence/statusbar-alarm-icon.txt} & \texttt{adb\ shell\ dumpsys\ activity\ service\ com.android.systemui/.SystemUIService\ \textbar{}\ grep\ "slot=\textquotesingle{}alarm\_clock\textquotesingle{}.*visibleState=ICON"} & \texttt{802ca25ba495d73ccb25d3334a2703c4476d365fded7d0c2630282b149feb7a3} \\
+\texttt{evidence/logcat-live-icon.txt} & \texttt{adb\ logcat\ -d\ -v\ threadtime\ \textbar{}\ grep\ -Ei\ \textquotesingle{}LiveIcon\textbar{}LauncherActivityInfo\textbar{}AppIconSolution\textquotesingle{}} & \texttt{07b9916cf97b603338a10eee5ec79b6ff02ee4d23da7d1b1621f5df1f9903ff2} \\
+\texttt{evidence/logcat-alarm-fire.txt} & \texttt{adb\ logcat\ -d\ -v\ threadtime\ \textbar{}\ grep\ -Ei\ \textquotesingle{}AlarmPlayer\textbar{}AlarmService\textbar{}AlarmSecurityReceiver\textbar{}AlarmAlert\textbar{}AlarmItem\textbar{}AlarmAppSearch\textbar{}EXPLICIT\_ALARM\textbar{}SCREEN\_DIM\_WAKE\_LOCK\textbar{}ACTION\_LOCAL\_ALARM\_ALERT\_STOP\textbar{}NotificationService.*clockpackage\textquotesingle{}} & \texttt{c06ea80fbf1a436b41e9d2da8aa4f0295abb08d4fa74686c44ca32f749f95cfd} \\
+\texttt{evidence/logcat-timer-stopwatch.txt} & \texttt{adb\ logcat\ -d\ -v\ threadtime\ \textbar{}\ grep\ -Ei\ \textquotesingle{}TimerService\textbar{}TimerAlert\textbar{}TimerManager\textbar{}SET\_TIMER\textbar{}DISMISS\_TIMER\textbar{}Stopwatch\textbar{}StopWatch\textbar{}TimerDbRepo\textbar{}TimerCTS\textquotesingle{}} & \texttt{cfe442ece895ff2cd37b79563f524db576e3bd307a8b6a6eaa32c5af87a80d5b} \\
+\texttt{evidence/logcat-full.txt.gz} & \texttt{adb\ logcat\ -d\ -v\ threadtime\ \textbar{}\ gzip\ -9} & \texttt{bef3370ab05e5e1d013e121cf615f2543d81db162981ffc32bca7011f3157477} \\
+\texttt{evidence/backup-utc\_clock.xml} & \texttt{adb\ exec-out\ run-as\ com.sec.android.app.clockpackage\ cat\ shared\_prefs/utc\_clock.xml} before uninstall & \texttt{9f930f57d3f3d3706beed7fb538d4f70bbc4904482b4738ff1ad15a8ec7dd107} \\
+\end{longtable}
+}
+
+The full logcat is included because the live-icon and alarm evidence spans the
+19:31--19:48 window and may be useful for a later comparison. It was captured at
+19:44, before the 19:53 timer/stopwatch run; \texttt{logcat-timer-stopwatch.txt}
+covers that later test. The filtered files are the readable excerpts.
+
+\subsection{Notes}\label{notes}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Evidence/signature-certificates.txt} compares the APK signer to the device\textquotesingle s
+  \texttt{android} platform package. The digest match is the basis for the live-icon
+  success; the full framework-res APK is not retained (it is a device system
+  file and was only used for the certificate comparison).
+\item
+  Screenshot 01 was taken while the first-run volume dialog was open; the app
+  was launched and running at that point.
+\item
+  Screenshot 03 is on the home screen (app drawer page) with the live Clock
+  icon. The icon was updated by One UI Home at 19:35; the logcat file records the
+  per-minute call at 19:35 and 19:36.
+\item
+  The 19:37 and 19:42 test alarms are not present in the final app state; they
+  were deleted after verification.
+\end{itemize}
+
+\end{document}

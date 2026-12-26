@@ -1,0 +1,346 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Reproduction notes}\label{reproduction-notes}
+
+These are the commands and tool identities used to produce \texttt{REPORT.md}.
+Nothing here executes the APKs or contacts a device.
+
+\subsection{Inputs}\label{inputs}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nerio/code/minervarr/clockSamsungReversed/originalAPK}
+\FunctionTok{sha256sum}\NormalTok{ com.sec.android.app.clockpackage{-}}\PreprocessorTok{*}\NormalTok{.apk}
+\end{Highlighting}
+\end{Shaded}
+
+Expected hashes (from \texttt{MANIFEST.md}):
+
+\begin{verbatim}
+adc17dc0042c01cd279e9b81bf69e535c589655fbb626b9b41bbd0daf7e334f4  com.sec.android.app.clockpackage-1221512100.apk
+a6f91705d8354eefc847c47563ed7e2a392b00036c119db53f8bfb0c922d1234  com.sec.android.app.clockpackage-1233038100.apk
+e10ac5912d7424f253cd59a6c4b0d19b32cb85969a41d2bc82355e395f6824f2  com.sec.android.app.clockpackage-1241010100.apk
+5d27dbe24dd99943dd6fdae2ccc803fe37ae00cfa78a5a93897744e3388b7852  com.sec.android.app.clockpackage-1256027100.apk
+cba916854df8c8ab262b11e916dccde170e127bcde7c12119cdc61d24d0cb977  com.sec.android.app.clockpackage-1260523100.apk
+\end{verbatim}
+
+\subsection{Tool identities}\label{tool-identities}
+
+\begin{verbatim}
+REA                    (MCP server, `rea` namespace)
+apktool                3.0.3
+JADX                   1.5.6
+JDK                    21 (used for JADX CLI; $JAVA_HOME)
+\end{verbatim}
+
+The local environment used:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{JAVA\_HOME}\OperatorTok{=}\NormalTok{/home/nerio/code/thirdparty/REA\_prjecs/gshock/GSHOCK\_DECOMP/work/tools/jdk21}
+\BuiltInTok{export} \VariableTok{REA\_APKTOOL\_COMMAND}\OperatorTok{=}\NormalTok{/home/nerio/code/thirdparty/REA\_prjecs/gshock/GSHOCK\_DECOMP/work/tools/apktool}
+\BuiltInTok{export} \VariableTok{REA\_JADX\_MCP\_JAR}\OperatorTok{=}\NormalTok{/home/nerio/code/thirdparty/REA\_prjecs/gshock/GSHOCK\_DECOMP/work/tools/jadx{-}headless{-}mcp{-}0.7.1{-}all.jar}
+\VariableTok{JADX}\OperatorTok{=}\NormalTok{/home/nerio/code/thirdparty/REA\_prjecs/gshock/GSHOCK\_DECOMP/work/tools/jadx/bin/jadx}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{1. Manifest and resource decode}\label{1-manifest-and-resource-decode}
+
+REA equivalent: \texttt{decode\_android\_resources(\{path,\ include\_strings:false\})}.
+The returned \texttt{normalized\_result.manifest} was written to
+\texttt{analysis/manifests/sdkNN.xml} (one file per SDK).
+
+Direct apktool equivalent:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ /tmp/opencode/clocksamsung/apk33}
+\VariableTok{$REA\_APKTOOL\_COMMAND}\NormalTok{ d }\AttributeTok{{-}f} \AttributeTok{{-}o}\NormalTok{ /tmp/opencode/clocksamsung/apk33 }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+\end{Highlighting}
+\end{Shaded}
+
+Repeat with \texttt{apk34} \ldots{} \texttt{apk37} and the corresponding APK/version code.
+
+The manifests in \texttt{analysis/manifests/} are the apktool-decoded
+\texttt{AndroidManifest.xml} files. The \texttt{versionName}, \texttt{versionCode}, \texttt{minSdkVersion}
+and \texttt{targetSdkVersion} values used in the report came from apktool\textquotesingle s
+\texttt{apktool.yml} metadata (via the REA decode) and match the manifest
+\texttt{android:compileSdkVersion} attributes.
+
+\subsection{2. Class/method inspection}\label{2-classmethod-inspection}
+
+REA calls used for the retained evidence:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// example: SDK 33 live icon loader}
+\ControlFlowTok{await}\NormalTok{ tools}\OperatorTok{.}\AttributeTok{rea}\OperatorTok{.}\FunctionTok{inspect\_android\_class}\NormalTok{(\{}
+  \DataTypeTok{path}\OperatorTok{:} \StringTok{"/abs/path/com.sec.android.app.clockpackage{-}1221512100.apk"}\OperatorTok{,}
+  \DataTypeTok{class\_name}\OperatorTok{:} \StringTok{"com.sec.android.app.clockpackage.LiveIconLoader"}
+\NormalTok{\})}\OperatorTok{;}
+
+\ControlFlowTok{await}\NormalTok{ tools}\OperatorTok{.}\AttributeTok{rea}\OperatorTok{.}\FunctionTok{inspect\_android\_method}\NormalTok{(\{}
+  \DataTypeTok{path}\OperatorTok{:} \StringTok{"...{-}1221512100.apk"}\OperatorTok{,}
+  \DataTypeTok{class\_name}\OperatorTok{:} \StringTok{"com.sec.android.app.clockpackage.LiveIconLoader"}\OperatorTok{,}
+  \DataTypeTok{method\_name}\OperatorTok{:} \StringTok{"getLiveIcon"}\OperatorTok{,}
+  \DataTypeTok{overload\_index}\OperatorTok{:} \DecValTok{0}
+\NormalTok{\})}\OperatorTok{;}
+
+\ControlFlowTok{await}\NormalTok{ tools}\OperatorTok{.}\AttributeTok{rea}\OperatorTok{.}\FunctionTok{trace\_android\_references}\NormalTok{(\{}
+  \DataTypeTok{path}\OperatorTok{:} \StringTok{"...{-}1221512100.apk"}\OperatorTok{,}
+  \DataTypeTok{class\_name}\OperatorTok{:} \StringTok{"com.sec.android.app.clockpackage.LiveIconLoader"}
+\NormalTok{\})}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+The same pattern was used for:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{com.sec.android.app.clockpackage.common.util.k} (\texttt{f})
+\item
+  \texttt{j6.e} (\texttt{h}) on SDK 33
+\item
+  \texttt{com.sec.android.app.clockpackage.common.util.v} (\texttt{m}, \texttt{x})
+\item
+  \texttt{com.sec.android.app.clockpackage.alarm.repo.AlarmManagerUtil}
+  (\texttt{enableNextAlert}) on SDK 37
+\item
+  \texttt{com.sec.android.app.clockpackage.common.util.LiveIconUtil} (\texttt{getLiveIcon})
+  on SDK 37
+\item
+  \texttt{com.sec.android.app.clockpackage.LiveIconLoader} (\texttt{getLiveIcon}) on SDK 37
+\item
+  \texttt{com.sec.android.app.clockpackage.alarm.receiver.AlarmReceiver} (\texttt{onReceive})
+  on SDK 33
+\end{itemize}
+
+\subsection{3. JADX single-class decompilation}\label{3-jadx-single-class-decompilation}
+
+The files under \texttt{analysis/decompiled/} were produced with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$JADX} \AttributeTok{{-}r} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.alarm.repo.AlarmManagerUtil }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/AlarmManagerUtil{-}sdk37.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1260523100.apk}
+\end{Highlighting}
+\end{Shaded}
+
+Other retained classes:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# SDK 33}
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.LiveIconLoader }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/LiveIconLoader{-}sdk33.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.common.util.k }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/LiveIconUtil{-}sdk33.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ j6.e }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/AlarmManagerUtil{-}sdk33.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.common.util.v }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/PermissionUtils{-}sdk33.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.alarm.receiver.AlarmReceiver }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/AlarmReceiver{-}sdk33.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.alarm.receiver.AlarmSecurityReceiver }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/AlarmSecurityReceiver{-}sdk33.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+
+\CommentTok{\# SDK 37}
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.LiveIconLoader }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/LiveIconLoader{-}sdk37.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1260523100.apk}
+
+\VariableTok{$JADX} \AttributeTok{{-}r} \AttributeTok{{-}{-}single{-}class}\NormalTok{ com.sec.android.app.clockpackage.common.util.LiveIconUtil }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}single{-}class{-}output}\NormalTok{ analysis/decompiled/LiveIconUtil{-}sdk37.java }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1260523100.apk}
+\end{Highlighting}
+\end{Shaded}
+
+These are decompiler output, not original source. Obfuscated class names may be
+aliases (for example, \texttt{j6.e} is the JADX name of the SDK 33
+\texttt{AlarmManagerUtil}).
+
+\subsection{4. Searching the whole APK (apktool smali)}\label{4-searching-the-whole-apk-apktool-smali}
+
+apktool full decode is useful for "which class calls X" questions:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$REA\_APKTOOL\_COMMAND}\NormalTok{ d }\AttributeTok{{-}f} \AttributeTok{{-}o}\NormalTok{ /tmp/opencode/clocksamsung/apk33 }\DataTypeTok{\textbackslash{}}
+\NormalTok{  originalAPK/com.sec.android.app.clockpackage{-}1221512100.apk}
+
+\FunctionTok{grep} \AttributeTok{{-}rl} \StringTok{\textquotesingle{}setAlarmClock\textquotesingle{}}\NormalTok{ /tmp/opencode/clocksamsung/apk33/smali}\PreprocessorTok{*}
+\FunctionTok{grep} \AttributeTok{{-}rl} \StringTok{\textquotesingle{}canScheduleExactAlarms\textquotesingle{}}\NormalTok{ /tmp/opencode/clocksamsung/apk33/smali}\PreprocessorTok{*}
+\FunctionTok{grep} \AttributeTok{{-}rl} \StringTok{\textquotesingle{}LiveIconLoader\textquotesingle{}}\NormalTok{ /tmp/opencode/clocksamsung/apk33/smali}\PreprocessorTok{*}
+\FunctionTok{grep} \AttributeTok{{-}rl} \StringTok{\textquotesingle{}REQUEST\_SCHEDULE\_EXACT\_ALARM\textquotesingle{}}\NormalTok{ /tmp/opencode/clocksamsung/apk33/smali}\PreprocessorTok{*}
+\end{Highlighting}
+\end{Shaded}
+
+These searches produced the per-version call-site lists in the report.
+
+\subsection{5. Live-icon reconstruction}\label{5-live-icon-reconstruction}
+
+The figure \texttt{analysis/live-icon-1010.png} was composed from the SDK 33
+\texttt{mipmap-xxhdpi} layers:
+
+\begin{verbatim}
+clock_adaptive_bg_default.png
+clock_adaptive_dial_default.png
+clock_adaptive_hour_default.png
+clock_adaptive_min_default.png
+\end{verbatim}
+
+using the same angles as the decompiled code:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ PIL }\ImportTok{import}\NormalTok{ Image}
+
+\NormalTok{base }\OperatorTok{=} \StringTok{"apk33/res/mipmap{-}xxhdpi/"}
+\NormalTok{bg }\OperatorTok{=}\NormalTok{ Image.}\BuiltInTok{open}\NormalTok{(base }\OperatorTok{+} \StringTok{"clock\_adaptive\_bg\_default.png"}\NormalTok{).convert(}\StringTok{"RGBA"}\NormalTok{)}
+\NormalTok{dial }\OperatorTok{=}\NormalTok{ Image.}\BuiltInTok{open}\NormalTok{(base }\OperatorTok{+} \StringTok{"clock\_adaptive\_dial\_default.png"}\NormalTok{).convert(}\StringTok{"RGBA"}\NormalTok{)}
+\NormalTok{hour }\OperatorTok{=}\NormalTok{ Image.}\BuiltInTok{open}\NormalTok{(base }\OperatorTok{+} \StringTok{"clock\_adaptive\_hour\_default.png"}\NormalTok{).convert(}\StringTok{"RGBA"}\NormalTok{)}
+\NormalTok{minute }\OperatorTok{=}\NormalTok{ Image.}\BuiltInTok{open}\NormalTok{(base }\OperatorTok{+} \StringTok{"clock\_adaptive\_min\_default.png"}\NormalTok{).convert(}\StringTok{"RGBA"}\NormalTok{)}
+
+\KeywordTok{def}\NormalTok{ rot(im, deg):}
+    \ControlFlowTok{return}\NormalTok{ im.rotate(}\OperatorTok{{-}}\NormalTok{deg, resample}\OperatorTok{=}\NormalTok{Image.BICUBIC,}
+\NormalTok{                     center}\OperatorTok{=}\NormalTok{(im.width }\OperatorTok{/} \DecValTok{2}\NormalTok{, im.height }\OperatorTok{/} \DecValTok{2}\NormalTok{))}
+
+\NormalTok{h }\OperatorTok{=}\NormalTok{ rot(hour, }\DecValTok{10} \OperatorTok{*} \DecValTok{30} \OperatorTok{+} \FloatTok{0.5} \OperatorTok{*} \DecValTok{10}\NormalTok{)   }\CommentTok{\# 10:10}
+\NormalTok{m }\OperatorTok{=}\NormalTok{ rot(minute, }\DecValTok{10} \OperatorTok{*} \DecValTok{6}\NormalTok{)}
+
+\NormalTok{out }\OperatorTok{=}\NormalTok{ Image.alpha\_composite(bg, Image.alpha\_composite(dial, Image.alpha\_composite(h, m)))}
+\NormalTok{out.save(}\StringTok{"analysis/live{-}icon{-}1010.png"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+PIL rotates counter-clockwise for positive angles; Android\textquotesingle s
+\texttt{Matrix.setRotate()} rotates clockwise in screen coordinates, hence the
+negative sign in \texttt{rot()}.
+
+\subsection{6. Signature inspection}\label{6-signature-inspection}
+
+REA equivalent: \texttt{inspect\_apk\_signature(\{path,\ detail:"summary"\})}.
+Observed signer certificate SHA-256 for both SDK 33 and SDK 37:
+
+\begin{verbatim}
+34df0e7a9f1cf1892e45c056b4973cd81ccf148a4050d11aea4ac5a65f900a42
+\end{verbatim}
+
+SDK 33: v1 + v2. SDK 37: v1 + v2 + v3. This is identity/integrity
+inspection only; it does not verify authenticity or prove the platform key.
+
+\subsection{7. Cleanup / retention}\label{7-cleanup--retention}
+
+The decoded trees under \texttt{/tmp/opencode/clocksamsung/} are scratch data and can
+be regenerated. The retained analysis artifacts are those listed in
+\texttt{REPORT.md} §7.2. The original APKs are untouched.
+
+\end{document}

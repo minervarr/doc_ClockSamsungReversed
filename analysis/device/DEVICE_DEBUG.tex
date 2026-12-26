@@ -1,0 +1,433 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Device debug: why the icon is hidden on One UI}\label{device-debug-why-the-icon-is-hidden-on-one-ui}
+
+\begin{quote}
+Current device state and open decisions:
+\href{../DEVICE_HANDOFF.md}{\texttt{../DEVICE\_HANDOFF.md}}.
+\end{quote}
+
+Device: \texttt{SM-S918B}, Android 16 (API 36), Samsung One UI.
+Connected over wireless ADB as \texttt{192.168.101.7:36595}.
+
+This note records the actual One UI code paths, not guesses. The two symptoms
+have different causes, and both are Samsung allowlists.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{1. The alarm \textbf{is} registered with the OS}{1. The alarm is registered with the OS}}\label{1-the-alarm-is-registered-with-the-os}
+
+While the user\textquotesingle s alarm was set, the device showed:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Next alarm clock information:}
+\NormalTok{  user:0 pendingSend:false time:1794004680000 = 2026{-}11{-}06 22:38:00.000}
+
+\NormalTok{RTC\_WAKEUP \#18: Alarm\{... com.example.utcclock\}}
+\NormalTok{  tag=*walarm*:com.example.utcclock.ACTION\_ALARM}
+\NormalTok{  type=RTC\_WAKEUP origWhen=2026{-}11{-}06 22:38:00.000}
+\NormalTok{  exactAllowReason=policy\_permission}
+\NormalTok{  Alarm clock:}
+\NormalTok{    triggerTime=2026{-}11{-}06 22:38:00.000}
+\NormalTok{    showIntent=PendingIntent\{... com.example.utcclock startActivity\}}
+\NormalTok{  operation=PendingIntent\{... com.example.utcclock broadcastIntent\}}
+\end{Highlighting}
+\end{Shaded}
+
+Permissions were granted:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{android.permission.USE\_EXACT\_ALARM: granted=true}
+\NormalTok{android.permission.USE\_FULL\_SCREEN\_INTENT: granted=true}
+\NormalTok{android.permission.POST\_NOTIFICATIONS: granted=true}
+\NormalTok{android.permission.FOREGROUND\_SERVICE\_MEDIA\_PLAYBACK: granted=true}
+\end{Highlighting}
+\end{Shaded}
+
+So \texttt{AlarmManager.setAlarmClock()} \textbf{succeeded}. The alarm is in the system\textquotesingle s
+next-alarm state and will wake the app. This is not a scheduling or permission
+bug.
+
+\subsection{2. One UI hides the status-bar icon for non-Samsung alarms}\label{2-one-ui-hides-the-status-bar-icon-for-non-samsung-alarms}
+
+SystemUI had:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{30:(alarm\_clock) holder=StatusBarIconHolder(type=ICON tag=0 visible=false)}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{PhoneStatusBarPolicyExt\$updateAlarmIconRunnable\$1.run()} (decompiled from
+\texttt{/system\_ext/priv-app/SystemUI/SystemUI.apk}) does:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{List}\NormalTok{ clocks }\OperatorTok{=} \OperatorTok{((}\NormalTok{AlarmManager}\OperatorTok{)}\NormalTok{ alarmManager}\OperatorTok{.}\FunctionTok{get}\OperatorTok{()).}\FunctionTok{getNextAlarmClocks}\OperatorTok{({-}}\DecValTok{2}\OperatorTok{);}
+\DataTypeTok{boolean}\NormalTok{ show }\OperatorTok{=}\NormalTok{ clocks}\OperatorTok{.}\FunctionTok{stream}\OperatorTok{().}\FunctionTok{anyMatch}\OperatorTok{(}\NormalTok{info }\OperatorTok{{-}\textgreater{}} \OperatorTok{\{}
+\NormalTok{    PendingIntent showIntent }\OperatorTok{=}\NormalTok{ info}\OperatorTok{.}\FunctionTok{getShowIntent}\OperatorTok{();}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{showIntent }\OperatorTok{==} \KeywordTok{null}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+    \BuiltInTok{String}\NormalTok{ pkg }\OperatorTok{=}\NormalTok{ showIntent}\OperatorTok{.}\FunctionTok{getCreatorPackage}\OperatorTok{();}
+    \ControlFlowTok{if} \OperatorTok{(}\StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{.}\FunctionTok{equals}\OperatorTok{(}\NormalTok{pkg}\OperatorTok{))} \OperatorTok{\{}
+\NormalTok{        Intent i }\OperatorTok{=}\NormalTok{ showIntent}\OperatorTok{.}\FunctionTok{getIntent}\OperatorTok{();}
+        \ControlFlowTok{return}\NormalTok{ i }\OperatorTok{==} \KeywordTok{null} \OperatorTok{||} \OperatorTok{!}\NormalTok{i}\OperatorTok{.}\FunctionTok{getBooleanExtra}\OperatorTok{(}\StringTok{"dontShowAlarmIcon"}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OperatorTok{\}}
+    \ControlFlowTok{return} \StringTok{"com.google.android.deskclock"}\OperatorTok{.}\FunctionTok{equals}\OperatorTok{(}\NormalTok{pkg}\OperatorTok{);}
+\OperatorTok{\});}
+\FunctionTok{setIconVisibility}\OperatorTok{(}\NormalTok{SLOT\_NAME\_ALARM\_CLOCK}\OperatorTok{,}\NormalTok{ isDoneCurrentUserSetup }\OperatorTok{\&\&}\NormalTok{ show}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Our \texttt{showIntent} creator package is \texttt{com.example.utcclock}, so the predicate is
+false and One UI sets \texttt{alarm\_clock} to \texttt{visible=false}.
+
+\textbf{This cannot be fixed from our app.} The allowlist is hardcoded in Samsung
+SystemUI:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{com.sec.android.app.clockpackage} (Samsung Clock)
+\item
+  \texttt{com.google.android.deskclock} (Google Clock)
+\end{itemize}
+
+On an AOSP emulator, the same \texttt{setAlarmClock()} call made the icon visible
+(\texttt{alarm\_clock\ visible=true}), which confirms the API usage is correct.
+
+\subsection{3. One UI Home hardcodes the live-icon packages}\label{3-one-ui-home-hardcodes-the-live-icon-packages}
+
+The launcher on this device is HoneySpace
+(\texttt{/system/priv-app/TouchWizHome\_2017/TouchWizHome\_2017.apk}). Its
+\texttt{LiveIconManager.Type} contains:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{final} \BuiltInTok{String}\NormalTok{ PACKAGE\_CALENDAR }\OperatorTok{=} \StringTok{"com.samsung.android.calendar"}\OperatorTok{;}
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{final} \BuiltInTok{String}\NormalTok{ PACKAGE\_CLOCK }\OperatorTok{=} \StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{LiveIconSupplier.isAttachable(ComponentKey)} is:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{return}\NormalTok{ component}\OperatorTok{.}\FunctionTok{getPackageName}\OperatorTok{().}\FunctionTok{equals}\OperatorTok{(}\NormalTok{PACKAGE\_CLOCK}\OperatorTok{)}
+        \OperatorTok{||}\NormalTok{ component}\OperatorTok{.}\FunctionTok{getPackageName}\OperatorTok{().}\FunctionTok{equals}\OperatorTok{(}\NormalTok{PACKAGE\_CALENDAR}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Only those two packages get a \texttt{LiveIconSupplier}. For the Samsung Clock
+package, the launcher gets the icon through
+\texttt{LauncherApps.resolveActivity(...).semGetBadgedIconForIconTray(...)}, not by
+calling \texttt{com.example.utcclock.LiveIconLoader}. Our package is \texttt{NONE}, so the
+launcher never asks for a live icon and keeps the static \texttt{12:00} mipmap.
+
+The \texttt{LiveIconSupport} manifest flag and our \texttt{LiveIconLoader} are therefore
+\textbf{ignored by One UI Home} for a third-party package.
+
+\subsection{4. Options}\label{4-options}
+
+\subsubsection{A. Keep our own alarm; use a widget for live time}\label{a-keep-our-own-alarm-use-a-widget-for-live-time}
+
+\begin{itemize}
+\tightlist
+\item
+  The alarm works; only the status-bar icon is suppressed.
+\item
+  The home-screen \texttt{TextClock} widget is the portable live clock. The app now
+  has an \textbf{Add live clock widget} button (\texttt{AppWidgetManager.requestPinAppWidget}).
+\item
+  No persistent service is needed for the alarm.
+\item
+  This is the recommended option if the app should own its alarms.
+\end{itemize}
+
+\subsubsection{B. Delegate the alarm to Samsung Clock}\label{b-delegate-the-alarm-to-samsung-clock}
+
+Samsung Clock exports \texttt{AlarmCTSHandleActivity} with
+\texttt{android.permission="com.android.alarm.permission.SET\_ALARM"}. Its
+\texttt{handleSetAlarm()} accepts:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{android.intent.action.SET\_ALARM}
+\NormalTok{android.intent.extra.alarm.HOUR}
+\NormalTok{android.intent.extra.alarm.MINUTES}
+\NormalTok{android.intent.extra.alarm.SKIP\_UI}
+\NormalTok{android.intent.extra.alarm.MESSAGE}
+\NormalTok{android.intent.extra.alarm.VIBRATE}
+\NormalTok{android.intent.extra.alarm.DAYS}
+\end{Highlighting}
+\end{Shaded}
+
+When \texttt{SKIP\_UI=true}, it inserts the alarm into Samsung\textquotesingle s provider and calls
+\texttt{AlarmManagerUtil.enableNextAlert()}, so the \texttt{showIntent} creator package is
+Samsung Clock and the One UI icon \textbf{does} show.
+
+Trade-offs:
+
+\begin{itemize}
+\tightlist
+\item
+  Samsung Clock owns the alarm and its alarm UI/sound.
+\item
+  Our app becomes a front-end; our \texttt{AlarmService} is not used for that alarm.
+\item
+  \texttt{HOUR}/\texttt{MINUTES} are local-time extras; to keep a UTC preference, compute
+  the target UTC instant, convert it to the local hour/minute for the target
+  date, and send those.
+\item
+  Samsung Clock must be installed (it is on this device).
+\end{itemize}
+
+\subsubsection{C. AOSP/custom ROM/custom launcher}\label{c-aospcustom-romcustom-launcher}
+
+On AOSP SystemUI the icon is shown for any app using \texttt{setAlarmClock()}, and a
+custom launcher can implement a generic live-icon contract. Neither is
+practical on a stock Samsung device.
+
+\subsection{5. Reproduce the checks}\label{5-reproduce-the-checks}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{S}\OperatorTok{=}\NormalTok{192.168.101.7:36595}
+
+\ExtensionTok{adb} \AttributeTok{{-}s} \VariableTok{$S}\NormalTok{ shell dumpsys alarm }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}A8} \AttributeTok{{-}B2} \StringTok{\textquotesingle{}com.example.utcclock\textquotesingle{}}
+\ExtensionTok{adb} \AttributeTok{{-}s} \VariableTok{$S}\NormalTok{ shell dumpsys alarm }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}A2} \StringTok{\textquotesingle{}Next alarm clock information\textquotesingle{}}
+\ExtensionTok{adb} \AttributeTok{{-}s} \VariableTok{$S}\NormalTok{ shell cmd statusbar get{-}status{-}icons}
+\ExtensionTok{adb} \AttributeTok{{-}s} \VariableTok{$S}\NormalTok{ shell dumpsys activity service com.android.systemui/.SystemUIService }\DataTypeTok{\textbackslash{}}
+  \KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}A3} \AttributeTok{{-}B3} \StringTok{\textquotesingle{}alarm\_clock\textquotesingle{}}
+
+\CommentTok{\# Pull the two system APKs used for the decompilation:}
+\ExtensionTok{adb} \AttributeTok{{-}s} \VariableTok{$S}\NormalTok{ shell pm path com.sec.android.app.launcher}
+\ExtensionTok{adb} \AttributeTok{{-}s} \VariableTok{$S}\NormalTok{ shell pm path com.android.systemui}
+\CommentTok{\# adb pull \textless{}path\textgreater{} /tmp/...}
+\end{Highlighting}
+\end{Shaded}
+
+Decompiled evidence retained in this directory:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{PhoneStatusBarPolicyExt.java} --- SystemUI alarm-icon allowlist.
+\item
+  \texttt{LiveIconSupplier.java} --- One UI Home live-icon gate and per-minute update.
+\item
+  \texttt{LiveIconManager.java} --- \texttt{PACKAGE\_CLOCK} / \texttt{PACKAGE\_CALENDAR} constants.
+\item
+  \texttt{AlarmCTSHandleActivity37.java} --- Samsung Clock\textquotesingle s \texttt{SET\_ALARM} / \texttt{SKIP\_UI}
+  handler (from the SDK 37 APK, for the delegation option).
+\end{itemize}
+
+Evidence IDs:
+
+\begin{itemize}
+\tightlist
+\item
+  SystemUI \texttt{updateAlarmIconRunnable.run}:
+  \texttt{ev\_9335c954ed99f6cd8c07934e9cdb57ea733b69a2f352a2fc3a9ba6d6c5ce74db}
+\item
+  SystemUI \texttt{PhoneStatusBarPolicy.updateAlarm}:
+  \texttt{ev\_256ba6991253d7e002890c0ec60ebb19204e8fe50c116a38f28cb06e7a795233}
+\item
+  Launcher \texttt{LiveIconSupplier} class:
+  \texttt{ev\_8572cd6d138cc0a3e07ec41de6e4b1f2c0e573629d6f2d4d2b3233474990b021}
+\item
+  Launcher \texttt{LiveIconManager} class:
+  \texttt{ev\_b92f5098049d45ccbf91bb88c0312542ace9a1e1a0777d7c02eed6442f150cf3}
+\item
+  Launcher \texttt{LiveIcon} class search:
+  \texttt{ev\_72cfee48fe32de369f56fe2af9d5008ad40e0ff2fbe210569e82b0f69cd502f7}
+\end{itemize}
+
+The decompiled files are JADX output from the device\textquotesingle s system APKs, not
+original source. APK artifacts themselves are not retained in the project.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Same-package experiment (2026-11-06)}\label{6-same-package-experiment-2026-11-06}
+
+The user removed the original Samsung Clock package completely
+(\texttt{pm\ list\ packages\ -u} empty, \texttt{pm\ path} empty, \texttt{/system/priv-app} has no Clock
+APK). A separate \texttt{samsungclock} product flavor was built with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{applicationId }\StringTok{"com.sec.android.app.clockpackage"}
+\end{Highlighting}
+\end{Shaded}
+
+plus a compatibility class in that Java package:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{package}\ImportTok{ com}\OperatorTok{.}\ImportTok{sec}\OperatorTok{.}\ImportTok{android}\OperatorTok{.}\ImportTok{app}\OperatorTok{.}\ImportTok{clockpackage}\OperatorTok{;}
+\KeywordTok{public} \DataTypeTok{final} \KeywordTok{class}\NormalTok{ LiveIconLoader }\OperatorTok{\{}
+    \KeywordTok{public} \DataTypeTok{static}\NormalTok{ Drawable }\FunctionTok{getLiveIcon}\OperatorTok{(}\BuiltInTok{Context}\NormalTok{ c}\OperatorTok{)} \OperatorTok{\{} \KeywordTok{...} \OperatorTok{\}}
+    \KeywordTok{public} \DataTypeTok{static}\NormalTok{ Drawable }\FunctionTok{getLiveIcon}\OperatorTok{(}\BuiltInTok{Context}\NormalTok{ c}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ flag}\OperatorTok{,} \BuiltInTok{Resources}\NormalTok{ r}\OperatorTok{)} \OperatorTok{\{} \KeywordTok{...} \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+It installed successfully as a normal debug-signed app.
+
+\subsubsection{Result: alarm icon now works}\label{result-alarm-icon-now-works}
+
+After setting an alarm through this build:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{RTC\_WAKEUP \#11: Alarm\{... com.sec.android.app.clockpackage\}}
+\NormalTok{  tag=*walarm*:com.example.utcclock.ACTION\_ALARM}
+\NormalTok{  Alarm clock:}
+\NormalTok{    triggerTime=2026{-}11{-}06 19:58:00.000}
+\NormalTok{    showIntent=PendingIntent\{... com.sec.android.app.clockpackage startActivity\}}
+\NormalTok{  operation=PendingIntent\{... com.sec.android.app.clockpackage broadcastIntent\}}
+\end{Highlighting}
+\end{Shaded}
+
+SystemUI changed to:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{StatusBarIconView(slot=\textquotesingle{}alarm\_clock\textquotesingle{} ... visibleState=ICON)}
+\end{Highlighting}
+\end{Shaded}
+
+So the package name alone is enough for SystemUI\textquotesingle s alarm-icon allowlist.
+
+\subsubsection{Result: live icon still does not work}\label{result-live-icon-still-does-not-work}
+
+One UI Home recognized the package as \texttt{CLOCK}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{I HoneySpace.LiveIconSupplier: time tick {-} 118, CLOCK, 18:59 {-} ...}
+\NormalTok{I HoneySpace.LiveIconSupplier: updateIcon {-} 118, CLOCK, true {-} 18:59, ...}
+\end{Highlighting}
+\end{Shaded}
+
+But the icons still displayed \texttt{12:00}, and the \texttt{LiveIconLoader} shim log was
+never called. The framework gate is in \texttt{android.content.om.appicon.LiveIconUtils}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{private} \DataTypeTok{static} \DataTypeTok{final} \BuiltInTok{List}\OperatorTok{\textless{}}\BuiltInTok{String}\OperatorTok{\textgreater{}}\NormalTok{ sLiveIconAllowed }\OperatorTok{=} \BuiltInTok{Arrays}\OperatorTok{.}\FunctionTok{asList}\OperatorTok{(}
+    \StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{,}
+    \StringTok{"com.samsung.android.calendar"}\OperatorTok{,}
+    \StringTok{"com.samsung.android.smartsuggestions...SuggestionUiActivity"}\OperatorTok{,}
+    \StringTok{"com.sec.android.daemonapp"}\OperatorTok{);}
+
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{boolean} \FunctionTok{supportLiveIcon}\OperatorTok{(}\NormalTok{ApplicationInfo ai}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ ai }\OperatorTok{!=} \KeywordTok{null}
+        \OperatorTok{\&\&}\NormalTok{ sLiveIconAllowed}\OperatorTok{.}\FunctionTok{contains}\OperatorTok{(}\NormalTok{ai}\OperatorTok{.}\FunctionTok{packageName}\OperatorTok{)}
+        \OperatorTok{\&\&}\NormalTok{ ai}\OperatorTok{.}\FunctionTok{isSignedWithPlatformKey}\OperatorTok{();}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The debug-signed build fails \texttt{isSignedWithPlatformKey()}, so
+\texttt{LauncherActivityInfo.semGetBadgedIconForIconTray()} never calls the app\textquotesingle s
+\texttt{LiveIconLoader}. \textbf{The live launcher icon cannot be reproduced with a
+third-party-signed APK on One UI}, even with the exact package name.
+
+The retained decompilation is \texttt{analysis/device/LiveIconUtils.java}.
+
+\end{document}

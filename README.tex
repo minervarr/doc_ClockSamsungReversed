@@ -1,0 +1,126 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{quote}
+\textbf{SPLIT LAYOUT (2026-12-25).} This project was split into three sibling repositories:
+\texttt{src\_SamsungClockReversed} (the Gradle/Android reconstruction "UTC Clock"), \texttt{doc\_SamsungClockReversed}
+(this one: study, evidence, manual) and \texttt{test\_SamsungClockReversed} (smoke checks and the ctest that
+builds the reconstruction). Old path -\textgreater{} new path:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+old (single repo) & new \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{analysis/}, \texttt{originalAPK/MANIFEST.md}, \texttt{docs/manual/}, \texttt{README.md} & \texttt{doc\_SamsungClockReversed/} (same relative path) \\
+\texttt{reconstruction/README.md}, \texttt{reconstruction/docs/} & \texttt{doc\_SamsungClockReversed/reconstruction/} (same relative path) \\
+\texttt{reconstruction/} (app, gradle project files) & \texttt{src\_SamsungClockReversed/reconstruction/} \\
+\texttt{reconstruction/gradlew}, \texttt{gradle/wrapper}, \texttt{tools/make\_icons.py} & \texttt{test\_SamsungClockReversed/gradle/}, \texttt{test\_SamsungClockReversed/tools/} (moved 2026-12-26) \\
+\end{longtable}
+}
+
+The rest of this text keeps the old paths (historical). Where it says "its own README" read
+\texttt{reconstruction/README.md} in this repository.
+\end{quote}
+
+\section{clockSamsungReversed}\label{clocksamsungreversed}
+
+A static reverse-engineering study of Samsung\textquotesingle s Clock app
+(\texttt{com.sec.android.app.clockpackage}, five releases for Android 13 to 17) and a
+small clean-room reconstruction of its observable behavior.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{analysis/} - the study: \texttt{REPORT.md} (findings), \texttt{REPRODUCE.md} (tools and
+  commands), \texttt{DEVICE\_HANDOFF.md} and \texttt{LIVE\_ICON\_RECONSTRUCTION.md} (device
+  follow-up and options), decoded manifests, and device notes.
+\item
+  \texttt{reconstruction/} - "UTC Clock", a Gradle/Android project (UTC clock,
+  \texttt{AlarmManager.setAlarmClock()} alarm, widget, JNI helper) written from the
+  behavior described in the report; see its own README.
+\item
+  \texttt{originalAPK/} - provenance (\texttt{MANIFEST.md}) of the five downloaded APKs. The
+  APK files are ignored by git and are Samsung\textquotesingle s property.
+\item
+  Main findings: the launcher live icon is a contract honored only for two
+  hardcoded Samsung packages and needs the platform signature; the status-bar
+  alarm icon comes from the public \texttt{setAlarmClock()} API but One UI shows it
+  only for Samsung and Google clock packages; alarms need no permanent service.
+\item
+  Manual (APA, LaTeX): \texttt{docs/manual/} - method and findings, no vendor code.
+\item
+  Not built here: the Gradle project needs an Android SDK (\texttt{local.properties}).
+\end{itemize}
+
+\end{document}

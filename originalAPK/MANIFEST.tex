@@ -1,0 +1,182 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Samsung Clock APK provenance}\label{samsung-clock-apk-provenance}
+
+Downloaded: 2026-11-06
+Package: \texttt{com.sec.android.app.clockpackage}
+Product: Clock
+Device profile: \texttt{SM-S918B}
+Tool: Galaxy Apps Downloader 1.0.0 (\texttt{galaxyapps} Python CLI)
+Staging copies: \texttt{/tmp/opencode/gad-clock-dl/} (hashes below match both locations)
+
+\subsection{Command}\label{command}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ run galaxyapps download Clock }\AttributeTok{{-}m}\NormalTok{ SM{-}S918B }\AttributeTok{{-}{-}all{-}versions} \AttributeTok{{-}y} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}o}\NormalTok{ /tmp/opencode/gad{-}clock{-}dl }\AttributeTok{{-}{-}json}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Samsung API}\label{samsung-api}
+
+Endpoint: \texttt{https://vas.samsungapps.com/stub/stubDownload.as}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{appId=com.sec.android.app.clockpackage}
+\NormalTok{deviceId=SM{-}S918B}
+\NormalTok{mcc=425}
+\NormalTok{mnc=01}
+\NormalTok{csc=ILO}
+\NormalTok{pd=0}
+\NormalTok{systemId=1608665720954}
+\NormalTok{callerId=com.sec.android.app.samsungapps}
+\NormalTok{abiType=64}
+\NormalTok{extuk=0191d6627f38685f}
+\end{Highlighting}
+\end{Shaded}
+
+SDK levels \texttt{19}--\texttt{37} were scanned; distinct builds were served for SDK \texttt{33}--\texttt{37}.
+Download URLs from Samsung are time-limited and are intentionally not stored here.
+
+\subsection{Files}\label{files}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+SDK & Version & Version code & Bytes & SHA-256 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+33 & 12.2.15.12 & 1221512100 & 29243750 & \texttt{adc17dc0042c01cd279e9b81bf69e535c589655fbb626b9b41bbd0daf7e334f4} \\
+34 & 12.3.30.38 & 1233038100 & 33081954 & \texttt{a6f91705d8354eefc847c47563ed7e2a392b00036c119db53f8bfb0c922d1234} \\
+35 & 12.4.10.10 & 1241010100 & 37661676 & \texttt{e10ac5912d7424f253cd59a6c4b0d19b32cb85969a41d2bc82355e395f6824f2} \\
+36 & 12.5.60.27 & 1256027100 & 60401347 & \texttt{5d27dbe24dd99943dd6fdae2ccc803fe37ae00cfa78a5a93897744e3388b7852} \\
+37 & 12.6.05.23 & 1260523100 & 61694089 & \texttt{cba916854df8c8ab262b11e916dccde170e127bcde7c12119cdc61d24d0cb977} \\
+\end{longtable}
+}
+
+Filenames follow \texttt{package-versionCode.apk}. Verify with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sha256sum} \AttributeTok{{-}c} \OperatorTok{\textless{}\textless{}\textquotesingle{}EOF\textquotesingle{}}
+\StringTok{adc17dc0042c01cd279e9b81bf69e535c589655fbb626b9b41bbd0daf7e334f4  com.sec.android.app.clockpackage{-}1221512100.apk}
+\StringTok{a6f91705d8354eefc847c47563ed7e2a392b00036c119db53f8bfb0c922d1234  com.sec.android.app.clockpackage{-}1233038100.apk}
+\StringTok{e10ac5912d7424f253cd59a6c4b0d19b32cb85969a41d2bc82355e395f6824f2  com.sec.android.app.clockpackage{-}1241010100.apk}
+\StringTok{5d27dbe24dd99943dd6fdae2ccc803fe37ae00cfa78a5a93897744e3388b7852  com.sec.android.app.clockpackage{-}1256027100.apk}
+\StringTok{cba916854df8c8ab262b11e916dccde170e127bcde7c12119cdc61d24d0cb977  com.sec.android.app.clockpackage{-}1260523100.apk}
+\OperatorTok{EOF}
+\end{Highlighting}
+\end{Shaded}
+
+
+\end{document}

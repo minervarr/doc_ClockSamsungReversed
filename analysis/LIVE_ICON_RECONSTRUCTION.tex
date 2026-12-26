@@ -1,0 +1,379 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Realtime launcher icon for the reconstruction --- constraint and options}\label{realtime-launcher-icon-for-the-reconstruction--constraint-and-options}
+
+Date: 2026-11-06
+Device: Samsung \texttt{SM-S918B}, Android 16 (SDK 36), One UI Home (HoneySpace)
+App: \texttt{reconstruction/} --- UTC Clock
+
+\begin{itemize}
+\tightlist
+\item
+  standard flavor: \texttt{com.example.utcclock}
+\item
+  samsungclock flavor: \texttt{com.sec.android.app.clockpackage}
+\end{itemize}
+
+This note records why the app we are developing cannot update its launcher icon
+in real time on stock One UI Home, and what the realistic options are. It is a
+decision record for a later discussion; nothing here is implemented beyond the
+existing \texttt{LiveIconLoader} classes.
+
+\subsection{Question}\label{question}
+
+Can our app update its \textbf{launcher icon} every minute on stock One UI Home,
+like Samsung\textquotesingle s Clock does?
+
+\subsection{Answer}\label{answer}
+
+\textbf{Not with our debug signature.} The per-minute callback is never invoked for
+our package. The drawing/update code is not the blocker; the launcher and
+framework gates are.
+
+The official Samsung Clock works because it is \textbf{platform-signed}. We proved
+that today: the launcher calls \texttt{LiveIconUtil.getLiveIcon} every minute for
+\texttt{com.sec.android.app.clockpackage}, and the icon hands follow the time.
+
+\subsection{The two gates}\label{the-two-gates}
+
+\subsubsection{1. One UI Home only attaches live icons to two packages}\label{1-one-ui-home-only-attaches-live-icons-to-two-packages}
+
+\texttt{LiveIconManager.Type} hardcodes:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{final} \BuiltInTok{String}\NormalTok{ PACKAGE\_CALENDAR }\OperatorTok{=} \StringTok{"com.samsung.android.calendar"}\OperatorTok{;}
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{final} \BuiltInTok{String}\NormalTok{ PACKAGE\_CLOCK }\OperatorTok{=} \StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{LiveIconSupplier.attach()} only attaches a \texttt{LiveIconSupplier} when
+\texttt{isAttachable(component)} is true, and the type lookup returns non-null only for
+those two package names. Therefore:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{com.example.utcclock} (standard flavor): the launcher never attaches a live
+  icon supplier at all.
+\item
+  \texttt{com.sec.android.app.clockpackage} (samsungclock flavor): the launcher does
+  attach the supplier and ticks every minute, but the second gate still applies.
+\end{itemize}
+
+\subsubsection{2. The framework requires the platform signature}\label{2-the-framework-requires-the-platform-signature}
+
+\texttt{android.content.om.appicon.LiveIconUtils} (decompiled on the device):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{private} \DataTypeTok{static} \DataTypeTok{final} \BuiltInTok{List}\OperatorTok{\textless{}}\BuiltInTok{String}\OperatorTok{\textgreater{}}\NormalTok{ sLiveIconAllowed }\OperatorTok{=} \BuiltInTok{Arrays}\OperatorTok{.}\FunctionTok{asList}\OperatorTok{(}
+    \StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{,}
+    \StringTok{"com.samsung.android.calendar"}\OperatorTok{,}
+    \StringTok{"com.samsung.android.smartsuggestions...SuggestionUiActivity"}\OperatorTok{,}
+    \StringTok{"com.sec.android.daemonapp"}\OperatorTok{);}
+
+\KeywordTok{public} \DataTypeTok{static} \DataTypeTok{boolean} \FunctionTok{supportLiveIcon}\OperatorTok{(}\NormalTok{ApplicationInfo ai}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ ai }\OperatorTok{!=} \KeywordTok{null}
+        \OperatorTok{\&\&}\NormalTok{ sLiveIconAllowed}\OperatorTok{.}\FunctionTok{contains}\OperatorTok{(}\NormalTok{ai}\OperatorTok{.}\FunctionTok{packageName}\OperatorTok{)}
+        \OperatorTok{\&\&}\NormalTok{ ai}\OperatorTok{.}\FunctionTok{isSignedWithPlatformKey}\OperatorTok{();}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Our debug-signed APK fails \texttt{isSignedWithPlatformKey()}. Even the
+\texttt{samsungclock} flavor, which passes the package-name check, fails the signature
+check. The launcher\textquotesingle s tick runs, but the framework returns the static mipmap;
+our \texttt{LiveIconLoader} is never called.
+
+The retained decompilation is \texttt{analysis/device/LiveIconUtils.java}; the
+launcher gate is in \texttt{analysis/device/LiveIconSupplier.java} and
+\texttt{analysis/device/LiveIconManager.java}.
+
+\subsection{Evidence}\label{evidence}
+
+Official Samsung Clock 12.5.60.27 (platform-signed, installed today):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{I/LauncherActivityInfo: Trying to load live icon for com.sec.android.app.clockpackage}
+\NormalTok{I/LiveIconUtil: getLiveIcon was called in ClockPackage}
+\NormalTok{I/LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage}
+\NormalTok{I/HoneySpace.LiveIconSupplier: time tick {-} 120, CLOCK, 19:35 {-} 19:34}
+\NormalTok{I/HoneySpace.LiveIconSupplier: updateIcon {-} 120, CLOCK, true {-} 19:35}
+\end{Highlighting}
+\end{Shaded}
+
+Our earlier same-package debug build (\texttt{analysis/DEVICE\_HANDOFF.md} §6):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{I/HoneySpace.LiveIconSupplier: time tick {-} 118, CLOCK, 18:59 {-} ...}
+\NormalTok{I/HoneySpace.LiveIconSupplier: updateIcon {-} 118, CLOCK, true {-} 18:59, ...}
+\end{Highlighting}
+\end{Shaded}
+
+\ldots but the \texttt{com.sec.android.app.clockpackage.LiveIconLoader} shim was never
+called, and the icon stayed static. The standard package never gets a supplier
+at all.
+
+\subsection{Options}\label{options}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Option & Real app icon? & Requires & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Keep official Samsung Clock & Yes & nothing & Installed; live icon verified \\
+Sign our APK with the platform key & Yes & Samsung private key & Impossible; key not available \\
+Root/LSPosed, samsungclock flavor & Yes & root + uninstall official Clock & Not available; unrooted \\
+Root/LSPosed, standard package & Yes & root + hook launcher + framework & Not available; two hooks \\
+Custom launcher/ROM & Yes, in that launcher & a custom launcher & Not implemented \\
+1×1 icon-style widget & No (visual substitute) & nothing & Recommended non-root option \\
+Pinned dynamic shortcut & No (visual substitute) & nothing & Experimental, launcher-dependent \\
+Activity-alias icon swapping & Nominal app icon & per-minute background trigger & Hack; not recommended \\
+Theme overlay for official Clock & No (Samsung app icon) & Samsung theme support & Out of scope for our app icon \\
+\end{longtable}
+}
+
+\subsubsection{A. Keep the official Samsung Clock}\label{a-keep-the-official-samsung-clock}
+
+\begin{itemize}
+\tightlist
+\item
+  Already installed; live icon, alarm icon and alarm path verified.
+\item
+  Not our app: the UI, package and label are Samsung\textquotesingle s.
+\item
+  The 20:17 UTC alarm is currently in this app.
+\end{itemize}
+
+\subsubsection{B. Root / LSPosed}\label{b-root--lsposed}
+
+This is the only way to make One UI Home call \textbf{our} loader for a real app
+icon. Two variants:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{samsungclock flavor + one framework hook}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Uninstall official Samsung Clock (same package, different signature).
+  \item
+    Install our \texttt{com.sec.android.app.clockpackage} build.
+  \item
+    Hook \texttt{LiveIconUtils.supportLiveIcon()} (or its
+    \texttt{isSignedWithPlatformKey()} result) so our package passes the framework
+    gate. The launcher gate already passes because the package name matches.
+  \item
+    Our \texttt{LiveIconLoader} must keep the expected
+    \texttt{getLiveIcon(Context,\ int,\ Resources)} entry point; it does.
+  \end{itemize}
+\item
+  \textbf{standard \texttt{com.example.utcclock} + two hooks}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Hook One UI Home\textquotesingle s \texttt{LiveIconManager}/\texttt{LiveIconSupplier} package check so a
+    supplier is attached for our package.
+  \item
+    Hook \texttt{LiveIconUtils.supportLiveIcon()} so the framework returns our
+    loader instead of the static icon.
+  \item
+    More invasive and launcher-version-specific.
+  \end{itemize}
+\end{enumerate}
+
+The device currently has no \texttt{su}, Magisk, LSPosed or Shizuku. Rooting a retail
+\texttt{SM-S918B} is a system modification with Knox/banking/warranty consequences; it
+is not an app-level change and must be an explicit decision, not a default.
+
+\subsubsection{C. Custom launcher / ROM}\label{c-custom-launcher--rom}
+
+A launcher we control can render a live icon for any package. That gives a real
+per-minute icon, but only inside that launcher; it is not stock One UI Home.
+A ROM/framework patch could add our package to the allowlist and bypass the
+signature check, with the same system-modification caveats as root.
+
+\subsubsection{D. Platform signing}\label{d-platform-signing}
+
+The official APK\textquotesingle s certificate is public, but the private key is not on the
+device and is not extractable from a production phone. We cannot sign our build
+with Samsung\textquotesingle s platform key. Re-signing the official APK after patching would
+destroy the very signature that makes the live icon work.
+
+\subsubsection{E. Non-root visual substitutes}\label{e-non-root-visual-substitutes}
+
+These do not change the app-drawer icon, but they can put a live clock on the
+home screen:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{1×1 icon-style widget} --- recommended. \texttt{TextClock} or a small custom
+  \texttt{RemoteViews} clock updates itself; the user can place it where the app icon
+  would be. Our app already has a widget; a 1×1 variant is a small addition.
+\item
+  \textbf{Pinned dynamic shortcut} --- a \texttt{ShortcutManager} shortcut with an icon
+  updated every minute. It is still a shortcut, and One UI Home may or may not
+  refresh the icon promptly. Unverified.
+\item
+  \textbf{Activity-alias icon swapping} --- ship many pre-rendered icons and toggle an
+  enabled alias each minute with \texttt{PackageManager.setComponentEnabledSetting}.
+  It needs a per-minute background trigger, can be throttled by Doze, and One
+  UI Home may cache the old icon or reset the icon position. This is a hack;
+  not recommended without a prototype proving it works on this launcher build.
+\end{itemize}
+
+\subsubsection{F. Theme overlay for the official Clock}\label{f-theme-overlay-for-the-official-clock}
+
+Samsung\textquotesingle s \texttt{LiveIconUtil} can load \texttt{clock\_bg}, \texttt{clock\_hour\_hand} and
+\texttt{clock\_minute\_hand} from the Samsung theme package named by
+\texttt{Settings.System.current\_sec\_appicon\_theme\_package}. A theme/overlay could
+change how Samsung\textquotesingle s live clock icon looks, but the icon still belongs to
+Samsung\textquotesingle s Clock package, not our app. It does not solve "our app\textquotesingle s icon".
+
+\subsection{Current device state}\label{current-device-state}
+
+As of 2026-11-06 \textasciitilde19:58 UTC:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{com.sec.android.app.clockpackage} is the original Samsung Clock 12.5.60.27
+  (SDK 36), platform-signed user app. Live icon and alarm icon work; 20:17 UTC
+  alarm is set.
+\item
+  Our reconstruction is \textbf{not installed} right now.
+\item
+  The \texttt{standard} flavor (\texttt{com.example.utcclock}) can be installed alongside
+  Samsung Clock without conflict.
+\item
+  The \texttt{samsungclock} flavor cannot coexist with Samsung Clock (same package,
+  different signature).
+\end{itemize}
+
+See \texttt{analysis/device/restore/README.md} for the official-app restore evidence,
+and \texttt{analysis/DEVICE\_HANDOFF.md} for the full decision state.
+
+\subsection{Decision}\label{decision}
+
+Pending. The user will discuss which direction to take: keep the official live
+icon, install our standard flavor alongside it, build the 1×1 widget, or pursue
+root/LSPosed for the actual app icon.
+
+\end{document}

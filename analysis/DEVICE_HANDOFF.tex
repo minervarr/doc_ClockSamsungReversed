@@ -1,0 +1,467 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Handoff / decision state --- Samsung Clock replacement}\label{handoff--decision-state--samsung-clock-replacement}
+
+Date: 2026-11-06 (device time \textasciitilde19:00 UTC)
+Device: Samsung \texttt{SM-S918B}, Android 16 (API 36), One UI.
+ADB target used for testing: \texttt{192.168.101.7:36595}.
+
+This is the "stop and rethink" snapshot. It records what was proven, what is
+currently installed on the phone, and the remaining choices.
+
+\begin{quote}
+\textbf{Update 2026-11-06 19:45 UTC --- Option B executed.} The original Samsung
+Clock 12.5.60.27 (SDK 36) is installed as a \textbf{user app} in \texttt{/data/app}.
+Its platform signature passes One UI\textquotesingle s live-icon gate: the live launcher
+icon, the status-bar alarm icon, and the alarm path were verified on the
+device. The 20:17 UTC alarm was recreated. Full evidence:
+\href{device/restore/README.md}{\texttt{device/restore/README.md}}.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Proven root causes}\label{1-proven-root-causes}
+
+\subsubsection{Alarm icon}\label{alarm-icon}
+
+One UI SystemUI only shows \texttt{alarm\_clock} if the
+\texttt{AlarmClockInfo.showIntent} creator package is one of:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{com.sec.android.app.clockpackage}
+\item
+  \texttt{com.google.android.deskclock}
+\end{itemize}
+
+\texttt{PhoneStatusBarPolicyExt} filters \texttt{AlarmManager.getNextAlarmClocks(-2)} by
+\texttt{showIntent.getCreatorPackage()} and calls \texttt{setIconVisibility("alarm\_clock",\ ...)}. A normal package (\texttt{com.example.utcclock}) is hidden even though
+\texttt{setAlarmClock()} succeeds and the alarm is in \texttt{dumpsys\ alarm}.
+
+Decompiled evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{analysis/device/PhoneStatusBarPolicyExt.java}
+\item
+  \texttt{analysis/device/DEVICE\_DEBUG.md} §2
+\end{itemize}
+
+\subsubsection{Live launcher icon}\label{live-launcher-icon}
+
+One UI Home (HoneySpace) has a two-level gate:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{LiveIconManager.Type.PACKAGE\_CLOCK} /
+  \texttt{PACKAGE\_CALENDAR} only attach a \texttt{LiveIconSupplier}.
+\item
+  The framework \texttt{android.content.om.appicon.LiveIconUtils.supportLiveIcon()}
+  additionally requires \texttt{ApplicationInfo.isSignedWithPlatformKey()}:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sLiveIconAllowed }\OperatorTok{=} \OperatorTok{[}\StringTok{"com.sec.android.app.clockpackage"}\OperatorTok{,}
+                    \StringTok{"com.samsung.android.calendar"}\OperatorTok{,} \KeywordTok{...}\OperatorTok{];}
+
+\FunctionTok{supportLiveIcon}\OperatorTok{(}\NormalTok{app}\OperatorTok{)} \OperatorTok{=}\NormalTok{ sLiveIconAllowed}\OperatorTok{.}\FunctionTok{contains}\OperatorTok{(}\NormalTok{app}\OperatorTok{.}\FunctionTok{packageName}\OperatorTok{)}
+                    \OperatorTok{\&\&}\NormalTok{ app}\OperatorTok{.}\FunctionTok{isSignedWithPlatformKey}\OperatorTok{();}
+\end{Highlighting}
+\end{Shaded}
+
+A debug-signed APK cannot pass the signature check. The launcher still runs
+its per-minute \texttt{LiveIconSupplier} update, but the framework returns the static
+launcher icon; our \texttt{LiveIconLoader} is never called.
+
+Decompiled evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{analysis/device/LiveIconManager.java}
+\item
+  \texttt{analysis/device/LiveIconSupplier.java}
+\item
+  \texttt{analysis/device/LiveIconUtils.java}
+\item
+  \texttt{analysis/device/DEVICE\_DEBUG.md} §3 and §6
+\end{itemize}
+
+Reconstruction-specific constraint and options (why our app\textquotesingle s icon still does
+not update on stock One UI Home, and the root/widget/shortcut alternatives):
+\href{LIVE_ICON_RECONSTRUCTION.md}{\texttt{LIVE\_ICON\_RECONSTRUCTION.md}}.
+
+\subsection{2. What was tested on the phone}\label{2-what-was-tested-on-the-phone}
+
+A second flavor was built with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{applicationId }\StringTok{"com.sec.android.app.clockpackage"}
+\end{Highlighting}
+\end{Shaded}
+
+and a \texttt{com.sec.android.app.clockpackage.LiveIconLoader} compatibility shim.
+Because the original Samsung Clock package was already removed, it installed
+successfully as a normal debug-signed app.
+
+Results:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alarm icon: works.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{showIntent=PendingIntentRecord\{...\ com.sec.android.app.clockpackage\ startActivity\}}
+  \item
+    \texttt{StatusBarIconView(slot=\textquotesingle{}alarm\_clock\textquotesingle{}\ ...\ visibleState=ICON)}
+  \item
+    Screenshot: \texttt{reconstruction/docs/on-device-alarm-icon.png}
+  \end{itemize}
+\item
+  \textbf{Live launcher icon: still static \texttt{12:00}.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    One UI Home logged \texttt{HoneySpace.LiveIconSupplier:\ time\ tick\ -\ 118,\ CLOCK}
+    and \texttt{updateIcon}, but the \texttt{LiveIconLoader} shim was never called.
+  \item
+    Reason: platform-signature gate above.
+  \end{itemize}
+\end{itemize}
+
+\subsection{3. Current device state}\label{3-current-device-state}
+
+As of 2026-11-06 19:45 UTC (restored state; §2 retains the earlier
+debug-build testing history):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Item & State \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{com.sec.android.app.clockpackage} & \textbf{Installed --- original Samsung Clock 12.5.60.27 (SDK 36), platform-signed user app} \\
+\texttt{com.example.utcclock} (\texttt{UTC\ Clock}) & \textbf{Not installed} --- no longer present \\
+Original Samsung Clock & Restored as a \texttt{/data/app} user install; not \texttt{priv-app}; no system APK remains \\
+Alarm in \texttt{Clock} & \textbf{20:17 UTC, Fri 6 Nov} (recreated after restore) \\
+The old 22:38 alarm & Gone with the uninstalled \texttt{com.example.utcclock} package \\
+Next system alarm & \texttt{com.sec.android.app.clockpackage} at 2026-11-06 20:17 UTC \\
+Alarm icon & \textbf{Visible} --- \texttt{alarm\_clock\ ...\ visibleState=ICON} verified \\
+Launcher icon & \textbf{Live} --- One UI Home calls \texttt{LiveIconUtil.getLiveIcon} once per minute; verified at 19:35 \\
+Label & \texttt{Clock} \\
+\end{longtable}
+}
+
+The standard \texttt{UTC\ Clock} package was not uninstalled by this debugging session;
+it is simply no longer installed on the device. The debug build and its stored
+alarm preference were backed up before the restore; see
+\href{device/restore/README.md}{\texttt{device/restore/README.md}}.
+
+\subsection{4. Options to decide later}\label{4-options-to-decide-later}
+
+\begin{quote}
+\textbf{Option B was selected and executed on 2026-11-06.} The notes below are the
+decision record; results are in \href{device/restore/README.md}{\texttt{device/restore/README.md}}.
+\end{quote}
+
+\subsubsection{A. Keep the same-package app}\label{a-keep-the-same-package-app}
+
+\begin{itemize}
+\tightlist
+\item
+  Native alarm icon: \textbf{works}.
+\item
+  Live launcher icon: \textbf{impossible} without platform signature.
+\item
+  Live time: use the home-screen widget (\texttt{Add\ live\ clock\ widget} button).
+\item
+  Android will treat this app as the Clock package for the icon check; it is
+  not privileged and lacks Samsung\textquotesingle s hidden APIs.
+\end{itemize}
+
+\subsubsection{B. Restore Samsung\textquotesingle s platform-signed Clock}\label{b-restore-samsungs-platform-signed-clock}
+
+\begin{itemize}
+\tightlist
+\item
+  Samsung\textquotesingle s APK is platform-signed, so it should pass both allowlists and show
+  the live icon; the alarm icon also works.
+\item
+  It is Samsung Clock, not this app. On this device the time zone is already
+  UTC (\texttt{Etc/GMT+0}), so its clock displays UTC.
+\item
+  Restore path (not tested yet):
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{adb}\NormalTok{ uninstall com.sec.android.app.clockpackage}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ originalAPK/com.sec.android.app.clockpackage{-}1256027100.apk}
+\end{Highlighting}
+\end{Shaded}
+
+Use the SDK 36 APK for Android 16. If the package manager still treats the
+original as a removed system app, the install may fail and OTA/root restoration
+would be needed. Keep the original APK; do not delete it.
+
+\subsubsection{C. Root / LSPosed hook}\label{c-root--lsposed-hook}
+
+\begin{itemize}
+\tightlist
+\item
+  Hook \texttt{LiveIconUtils.supportLiveIcon()} or \texttt{isSignedWithPlatformKey()} so our
+  package passes.
+\item
+  No \texttt{su}, Magisk, LSPosed, or Shizuku is currently visible over ADB.
+\item
+  This is a system modification, not a normal app solution.
+\end{itemize}
+
+\subsubsection{D. Custom launcher / ROM}\label{d-custom-launcher--rom}
+
+\begin{itemize}
+\tightlist
+\item
+  A launcher that implements a generic live-icon contract, or AOSP SystemUI.
+\item
+  Not stock One UI.
+\end{itemize}
+
+\subsection{5. Static icon question}\label{5-static-icon-question}
+
+The launcher icon cannot update on One UI without platform signature. Options:
+
+\begin{itemize}
+\tightlist
+\item
+  keep the current \texttt{12:00\ UTC} icon as a static clock logo;
+\item
+  replace it with a neutral clock icon (no specific time) so it does not look
+  stale;
+\item
+  rely on the widget for live time.
+\end{itemize}
+
+Not decided at the time. \textbf{Moot after the restore:} the original live launcher
+icon is working; see §8.
+
+\subsection{6. Relevant files}\label{6-relevant-files}
+
+\begin{verbatim}
+analysis/device/DEVICE_DEBUG.md          # full device evidence
+analysis/device/PhoneStatusBarPolicyExt.java
+analysis/device/LiveIconSupplier.java
+analysis/device/LiveIconManager.java
+analysis/device/LiveIconUtils.java
+analysis/device/AlarmCTSHandleActivity37.java
+
+analysis/REPORT.md                       # original APK analysis + §8 follow-up
+analysis/device/restore/README.md        # restore outcome, commands, evidence
+analysis/device/restore/MANIFEST.md      # screenshot/log provenance and hashes
+reconstruction/README.md                 # build, flavors, limitations
+reconstruction/app/build/outputs/apk/standard/debug/app-standard-debug.apk
+reconstruction/app/build/outputs/apk/samsungclock/debug/app-samsungclock-debug.apk
+originalAPK/com.sec.android.app.clockpackage-1256027100.apk   # SDK 36 restore APK
+\end{verbatim}
+
+\subsection{7. Open questions for the next chat}\label{7-open-questions-for-the-next-chat}
+
+\begin{quote}
+\textbf{Answered 2026-11-06:} 1 = restore Samsung\textquotesingle s platform-signed Clock (B);
+5 = tested successfully. The live launcher icon and alarm icon both work.
+2 was handled by recreating the 20:17 UTC alarm in the restored app (the
+debug build\textquotesingle s stored epoch was \texttt{1793996220000}); 3 and 4 are moot now that
+the live icon works.
+\end{quote}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Keep our same-package app (alarm icon, no live icon), or restore Samsung\textquotesingle s
+  platform-signed Clock (live icon, Samsung app)?
+\item
+  Re-set the 22:38 alarm in the current \texttt{Clock} app?
+\item
+  Change the static launcher icon to a neutral clock, or keep \texttt{12:00}?
+\item
+  Is a widget acceptable as the live time surface, or is the launcher icon a
+  hard requirement (which forces B/C/D)?
+\item
+  If B: test installing the SDK 36 Samsung APK after uninstalling ours, and
+  verify the live icon and alarm icon.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Restore executed (2026-11-06 19:31--19:48 UTC)}\label{8-restore-executed-2026-11-06-19311948-utc}
+
+The SDK 36 APK was installed after uninstalling the debug build:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{adb}\NormalTok{ uninstall com.sec.android.app.clockpackage}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ originalAPK/com.sec.android.app.clockpackage{-}1256027100.apk}
+\end{Highlighting}
+\end{Shaded}
+
+Key facts:
+
+\begin{itemize}
+\tightlist
+\item
+  APK signer cert SHA-256 \texttt{34df0e7a…a42} equals the device\textquotesingle s
+  \texttt{/system/framework/framework-res.apk} cert (platform key). This is why the
+  live icon works: \texttt{LiveIconUtils.supportLiveIcon()} requires the package
+  allowlist \textbf{and} \texttt{isSignedWithPlatformKey()}. A debug/re-signed build cannot
+  pass the second check.
+\item
+  Installed package is \texttt{versionCode\ 1256027100}, \texttt{versionName\ 12.5.60.27},
+  \texttt{minSdk}/\texttt{targetSdk} 36, in \texttt{/data/app} with
+  \texttt{flags={[}\ HAS\_CODE\ ALLOW\_CLEAR\_USER\_DATA\ {]}} --- a user app, not privileged.
+\item
+  \texttt{hiddenApiEnforcementPolicy=0}. \texttt{USE\_EXACT\_ALARM}, \texttt{SCHEDULE\_EXACT\_ALARM},
+  \texttt{START\_ACTIVITIES\_FROM\_BACKGROUND}, FGS permissions and
+  \texttt{POST\_NOTIFICATIONS} are granted.
+\item
+  Live icon: One UI Home calls \texttt{LiveIconUtil.getLiveIcon} every minute;
+  verified visually at 19:35 and in logcat.
+\item
+  Alarm icon: \texttt{alarm\_clock\ ...\ visibleState=ICON} while the 20:17 UTC alarm was
+  set; \texttt{showIntent} creator package is \texttt{com.sec.android.app.clockpackage}.
+\item
+  Test alarm at 19:37 fired (\texttt{AlarmService}, \texttt{AlarmPlayer}, notification).
+  Test alarm at 19:42 started \texttt{AlarmAlertActivity} with \texttt{ACQUIRE\_CAUSES\_WAKEUP}
+  on a locked/dimmed screen. Both test alarms were deleted.
+\item
+  Timer and stopwatch run-tested: a 5 s \texttt{SET\_TIMER} counted down, alerted and
+  was dismissed; the stopwatch ran to 3.15 s, then stopped and reset.
+\item
+  The 20:17 UTC alarm was recreated and is the next alarm. It was not waited
+  for after recreation; the two test alarms exercised the same path.
+\end{itemize}
+
+Limitations: the app is not a \texttt{priv-app} install; Samsung integrations that
+need priv-app-only permissions or companion apps were not tested. No reboot
+test. Full details, commands, screenshots and logs:
+\href{device/restore/README.md}{\texttt{device/restore/README.md}}.
+
+\end{document}
