@@ -7,7 +7,8 @@
 > |---|---|
 > | `analysis/`, `originalAPK/MANIFEST.md`, `docs/manual/`, `README.md` | `doc_SamsungClockReversed/` (same relative path) |
 > | `reconstruction/README.md`, `reconstruction/docs/` | `doc_SamsungClockReversed/reconstruction/` (same relative path) |
-> | `reconstruction/` (app, gradle, tools, gradlew) | `src_SamsungClockReversed/reconstruction/` |
+> | `reconstruction/` (app, gradle project files) | `src_SamsungClockReversed/reconstruction/` |
+> | `reconstruction/gradlew`, `gradle/wrapper`, `tools/make_icons.py` | `test_SamsungClockReversed/gradle/`, `test_SamsungClockReversed/tools/` (moved 2026-12-26) |
 >
 > The rest of this text keeps the old paths (historical). Where it says "its own README" read
 > `reconstruction/README.md` in this repository.
